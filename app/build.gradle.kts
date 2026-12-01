@@ -34,8 +34,8 @@ android {
         applicationId = "com.nendo.argosy"
         minSdk = 26
         targetSdk = 35
-        versionCode = 390
-        versionName = "3.1.2"
+        versionCode = 391
+        versionName = "3.1.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -346,7 +346,8 @@ dependencies {
 
 val verifyQuayPassReleaseConfig = tasks.register("verifyQuayPassReleaseConfig") {
     doLast {
-        if (envString("QUAYPASS_SERVER_PUBKEYS").isBlank()) {
+        // Fork: -PquayPassOff builds a release with QuayPass dark, as every fork build runs today.
+        if (envString("QUAYPASS_SERVER_PUBKEYS").isBlank() && !project.hasProperty("quayPassOff")) {
             throw GradleException(
                 "QUAYPASS_SERVER_PUBKEYS is empty. A release build cannot verify QuayPass " +
                     "credentials and would ship the feature permanently dark. Set it in .env " +
