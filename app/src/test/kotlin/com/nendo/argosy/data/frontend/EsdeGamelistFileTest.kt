@@ -215,6 +215,29 @@ class EsdeGamelistFileTest {
     }
 
     @Test
+    fun `a gamelist with windows line breaks keeps them`() {
+        val original = scraped.replace("\n", "\r\n")
+        val file = gamelist(original)
+
+        EsdeGamelistFile.addMissing(file, questEntries())
+        val text = file.readText()
+        assertFalse(Regex("(?<!\r)\n").containsMatchIn(text))
+
+        EsdeGamelistFile.remove(file, listOf("./Pokémon Quest", "./Pokémon Quest/Pokémon Quest.nsp"))
+        assertEquals(original, file.readText())
+    }
+
+    @Test
+    fun `adding then removing an entry leaves the file byte for byte as it was`() {
+        val file = gamelist()
+
+        EsdeGamelistFile.addMissing(file, questEntries())
+        EsdeGamelistFile.remove(file, listOf("./Pokémon Quest", "./Pokémon Quest/Pokémon Quest.nsp"))
+
+        assertEquals(scraped, file.readText())
+    }
+
+    @Test
     fun `removing from a missing gamelist does nothing`() {
         assertEquals(0, EsdeGamelistFile.remove(gamelist(text = null), listOf("./Game.nsp")))
     }

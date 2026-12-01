@@ -58,6 +58,8 @@ object EsdeGamelistFile {
     private const val ROOT = "gameList"
     private const val WRAPPER = "argosy-esde-gamelist"
     private const val DECLARATION = "<?xml version=\"1.0\"?>"
+    private const val CRLF_KEY = "argosy.crlf"
+    private const val DECLARATION_KEY = "argosy.declaration"
     private const val PATH = "path"
     private const val ENTRY_INDENT = "\n\t"
     private const val FIELD_INDENT = "\n\t\t"
@@ -185,8 +187,14 @@ object EsdeGamelistFile {
 
     private fun parse(file: File): Document {
         val text = file.readText(Charsets.UTF_8).removePrefix("\uFEFF")
-        val body = if (text.trimStart().startsWith("<?xml")) text.substringAfter("?>") else text
-        return builderFactory().newDocumentBuilder().parse(InputSource(StringReader("<$WRAPPER>$body</$WRAPPER>")))
+        val content = text.trimStart()
+        val declaration = if (content.startsWith("<?xml")) content.substringBefore("?>") + "?>" else ""
+        val body = content.removePrefix(declaration)
+        val document = builderFactory().newDocumentBuilder()
+            .parse(InputSource(StringReader("<$WRAPPER>$body</$WRAPPER>")))
+        document.setUserData(CRLF_KEY, text.contains("\r\n"), null)
+        document.setUserData(DECLARATION_KEY, declaration, null)
+        return document
     }
 
     private fun newDocument(): Document = builderFactory().newDocumentBuilder().newDocument().apply {
@@ -212,10 +220,14 @@ object EsdeGamelistFile {
             setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes")
         }
         val wrapped = StringWriter().also { transformer.transform(DOMSource(document), StreamResult(it)) }.toString()
-        // XML parsing turns every line break into \n; some serializers write them back as the
-        // platform separator, so they are put back to the \n ES-DE writes on Android.
+        // XML parsing turns every line break into \n and some serializers write the platform
+        // separator back, so line breaks are rebuilt in the file's own style: \r\n when it had
+        // them (a gamelist copied from a PC), else the \n ES-DE writes on Android.
         val body = wrapped.replace("\r\n", "\n").removePrefix("<$WRAPPER>").removeSuffix("</$WRAPPER>")
-        staged.writeText(DECLARATION + body, Charsets.UTF_8)
+        // A file keeps its own XML declaration, or none if it had none; a new file gets ES-DE's.
+        val text = ((document.getUserData(DECLARATION_KEY) as? String) ?: DECLARATION) + body
+        val crlf = document.getUserData(CRLF_KEY) == true
+        staged.writeText(if (crlf) text.replace("\n", "\r\n") else text, Charsets.UTF_8)
         if (file.exists() && !file.delete()) {
             staged.delete()
             throw java.io.IOException("Cannot replace ${file.path}")
