@@ -6,6 +6,7 @@ import com.nendo.argosy.data.local.dao.PlatformDao
 import com.nendo.argosy.data.local.dao.UserRomsHiddenDao
 import com.nendo.argosy.data.local.entity.GameGroupMemberRow
 import com.nendo.argosy.data.local.entity.GameSiblingRow
+import com.nendo.argosy.data.nsw.SwitchAddonLinker
 import com.nendo.argosy.data.preferences.AppPreferencesRepository
 import com.nendo.argosy.data.preferences.SyncPreferencesRepository
 import com.nendo.argosy.data.remote.romm.RomMApiClient
@@ -47,7 +48,8 @@ class SiblingGroupRepository @Inject constructor(
     private val overlayWriter: GameUserOverlayWriter,
     private val syncPreferencesRepository: SyncPreferencesRepository,
     private val appPreferencesRepository: AppPreferencesRepository,
-    private val apiClient: RomMApiClient
+    private val apiClient: RomMApiClient,
+    private val switchAddonLinker: SwitchAddonLinker
 ) {
     private val scope = SafeCoroutineScope(Dispatchers.IO, TAG)
     private val mutex = Mutex()
@@ -185,6 +187,7 @@ class SiblingGroupRepository @Inject constructor(
             gameDao.showUngroupedRows()
             val rows = groupKeys.distinct().chunked(UPDATE_CHUNK).flatMap { gameDao.getSiblingRowsForGroups(it) }
             applyVisibility(rows, ownerUserId, priority, collapse)
+            gameDao.hideSwitchAddons()
         }
     }
 
@@ -229,8 +232,10 @@ class SiblingGroupRepository @Inject constructor(
         regionPriority: List<String>,
         collapse: Boolean
     ) {
+        switchAddonLinker.refreshFlags()
         gameDao.showUngroupedRows()
         applyVisibility(gameDao.getSiblingRows(), ownerUserId, regionPriority, collapse)
+        gameDao.hideSwitchAddons()
     }
 
     private suspend fun applyVisibility(
@@ -248,7 +253,8 @@ class SiblingGroupRepository @Inject constructor(
         rows.groupBy { it.siblingGroupKey }.forEach { (groupKey, groupRows) ->
             val visible = if (collapse) {
                 SiblingGroupRanking.visibleMembers(
-                    groupRows.filterNot { it.id in hiddenForOwner }.map { it.toMember(it.id in rommMains) },
+                    groupRows.filterNot { it.id in hiddenForOwner || it.isSwitchAddon }
+                        .map { it.toMember(it.id in rommMains) },
                     picks[groupKey],
                     regionPriority
                 )
@@ -256,7 +262,7 @@ class SiblingGroupRepository @Inject constructor(
                 groupRows.mapTo(HashSet()) { it.id }
             }
             groupRows.forEach { row ->
-                val shouldShow = row.id in visible || row.id in hiddenForOwner
+                val shouldShow = !row.isSwitchAddon && (row.id in visible || row.id in hiddenForOwner)
                 if (shouldShow != row.isGroupVisible) {
                     if (shouldShow) show += row.id else hide += row.id
                 }

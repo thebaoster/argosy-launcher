@@ -592,4 +592,9 @@
     <string name="gamedetail_footer_play_resume_game">Продолжить</string>
     <string name="gamedetail_footer_play_closing_game">Сохранение</string>
     <string name="gamedetail_footer_close_game">Закрыть игру</string>
+    <string name="gamedetail_more_options_switch_addons">Получить обновления и DLC</string>
+    <string name="gamedetail_notice_switch_addons_queued">Файлов обновлений и DLC в очереди: %1$d</string>
+    <string name="gamedetail_notice_switch_addons_up_to_date">Обновление и DLC уже загружены</string>
+    <string name="gamedetail_notice_switch_addons_none">В RomM нет обновлений или DLC для этой игры</string>
+    <string name="gamedetail_notice_switch_addons_failed">Не удалось найти обновление и DLC в RomM</string>
 </resources>

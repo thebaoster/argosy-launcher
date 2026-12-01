@@ -869,6 +869,7 @@ internal fun routeLoadSettings(vm: SettingsViewModel) {
             stageDownloadsInternally = prefs.stageDownloadsInternally,
             folderNameFromRom = prefs.folderNameFromRom,
             platformFoldersFromServer = prefs.platformFoldersFromServer,
+            switchAddonsEnabled = prefs.switchAddonsEnabled,
             availableSpace = availableSpace,
             screenDimmerEnabled = prefs.screenDimmerEnabled,
             screenDimmerTimeoutMinutes = prefs.screenDimmerTimeoutMinutes,

@@ -949,4 +949,9 @@
     <string name="gamedetail_footer_close_game">Fechar jogo</string>
     <string name="gamedetail_menu_play_button_retrying">Tentando novamente&#8230;</string>
     <string name="gamedetail_menu_play_button_waiting_for_network">Aguardando rede&#8230;</string>
+    <string name="gamedetail_more_options_switch_addons">Obter atualizações e DLC</string>
+    <string name="gamedetail_notice_switch_addons_queued">Arquivos de atualização e DLC na fila: %1$d</string>
+    <string name="gamedetail_notice_switch_addons_up_to_date">Atualização e DLC já baixados</string>
+    <string name="gamedetail_notice_switch_addons_none">O RomM não tem atualização nem DLC para este jogo</string>
+    <string name="gamedetail_notice_switch_addons_failed">Não foi possível buscar atualização e DLC no RomM</string>
 </resources>

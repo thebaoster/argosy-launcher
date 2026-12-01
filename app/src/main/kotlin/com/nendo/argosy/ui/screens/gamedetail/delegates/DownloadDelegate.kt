@@ -12,6 +12,8 @@ import com.nendo.argosy.data.model.ArtSlot
 import com.nendo.argosy.data.model.VariantCategory
 import com.nendo.argosy.data.remote.romm.RomMResult
 import com.nendo.argosy.data.model.FilePickerRow
+import com.nendo.argosy.data.nsw.SwitchAddonPullResult
+import com.nendo.argosy.data.nsw.SwitchAddonPuller
 import com.nendo.argosy.data.update.ApkInstallManager
 import com.nendo.argosy.domain.usecase.download.DownloadResult
 import com.nendo.argosy.ui.common.toNotificationText
@@ -75,7 +77,8 @@ class DownloadDelegate @Inject constructor(
     private val gameRepository: com.nendo.argosy.data.repository.GameRepository,
     private val gameFileDao: com.nendo.argosy.data.local.dao.GameFileDao,
     private val filePickerFlow: com.nendo.argosy.domain.usecase.download.FilePickerFlowUseCase,
-    private val artSourceRecorder: com.nendo.argosy.data.cache.ArtSourceRecorder
+    private val artSourceRecorder: com.nendo.argosy.data.cache.ArtSourceRecorder,
+    private val switchAddonPuller: SwitchAddonPuller
 ) {
     private val _state = MutableStateFlow(DownloadUiState())
     val state: StateFlow<DownloadUiState> = _state.asStateFlow()
@@ -388,6 +391,28 @@ class DownloadDelegate @Inject constructor(
                 NotificationText.Res(R.string.gamedetail_notice_download_deleted)
             )
             onGameDeleted()
+        }
+    }
+
+    fun pullSwitchAddons(scope: CoroutineScope, gameId: Long, onQueued: () -> Unit) {
+        scope.launch {
+            when (val result = switchAddonPuller.pull(gameId)) {
+                is SwitchAddonPullResult.Queued -> {
+                    notificationManager.showSuccess(
+                        NotificationText.Res(R.string.gamedetail_notice_switch_addons_queued, listOf(result.fileCount))
+                    )
+                    onQueued()
+                }
+                SwitchAddonPullResult.UpToDate -> notificationManager.showSuccess(
+                    NotificationText.Res(R.string.gamedetail_notice_switch_addons_up_to_date)
+                )
+                SwitchAddonPullResult.NoneFound, SwitchAddonPullResult.NotApplicable -> notificationManager.showSuccess(
+                    NotificationText.Res(R.string.gamedetail_notice_switch_addons_none)
+                )
+                SwitchAddonPullResult.LookupFailed -> notificationManager.showError(
+                    NotificationText.Res(R.string.gamedetail_notice_switch_addons_failed)
+                )
+            }
         }
     }
 

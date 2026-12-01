@@ -3095,4 +3095,6 @@
     <string name="settings_storage_esde_backfill_empty">Нет установленных игр, для которых можно записать обложки</string>
     <string name="settings_storage_esde_backfill_unwritable">Не удаётся записать в %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Сначала выберите папку медиа ES-DE</string>
+    <string name="settings_storage_switch_addons_title">Загружать обновления и DLC для Switch</string>
+    <string name="settings_storage_switch_addons_subtitle">При загрузке игры Switch из RomM также загружать её последнее обновление и все DLC и показывать их в составе игры, а не как отдельные игры.</string>
 </resources>

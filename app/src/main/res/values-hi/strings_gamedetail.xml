@@ -613,4 +613,9 @@
     <string name="gamedetail_footer_play_resume_game">फिर से खेलें</string>
     <string name="gamedetail_footer_play_closing_game">सेव हो रहा है</string>
     <string name="gamedetail_footer_close_game">गेम बंद करें</string>
+    <string name="gamedetail_more_options_switch_addons">अपडेट और DLC पाएं</string>
+    <string name="gamedetail_notice_switch_addons_queued">कतार में जोड़ी गई अपडेट और DLC फ़ाइलें: %1$d</string>
+    <string name="gamedetail_notice_switch_addons_up_to_date">अपडेट और DLC पहले से डाउनलोड हैं</string>
+    <string name="gamedetail_notice_switch_addons_none">RomM पर इस गेम के लिए कोई अपडेट या DLC नहीं है</string>
+    <string name="gamedetail_notice_switch_addons_failed">RomM पर अपडेट और DLC नहीं खोजे जा सके</string>
 </resources>

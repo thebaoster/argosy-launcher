@@ -120,7 +120,8 @@ class SiblingGroupRepositoryTest {
             overlayWriter = overlayWriter,
             syncPreferencesRepository = syncPreferences,
             appPreferencesRepository = appPreferences,
-            apiClient = apiClient
+            apiClient = apiClient,
+            switchAddonLinker = mockk(relaxed = true)
         )
     }
 
@@ -141,6 +142,20 @@ class SiblingGroupRepositoryTest {
             mapOf(1L to false, 2L to true, 3L to true, 4L to true),
             rows.mapValues { it.value.isGroupVisible }
         )
+    }
+
+    @Test
+    fun `a switch add-on sharing its base's group is never shown and never chosen over the base`() = runTest {
+        put(
+            row(1, "g", fileName = "Pokemon Scarlet [0100A3D008C5C800][v786432].nsp").copy(isSwitchAddon = true),
+            row(2, "g", fileName = "Pokemon Scarlet [0100A3D008C5C000][v0].nsp", visible = false),
+            row(3, "g", fileName = "Pokemon Scarlet [DLC] [0100A3D008C5D001][v0].nsp").copy(isSwitchAddon = true)
+        )
+
+        repository.recomputeAll()
+
+        assertEquals(mapOf(1L to false, 2L to true, 3L to false), rows.mapValues { it.value.isGroupVisible })
+        coVerify { gameDao.hideSwitchAddons() }
     }
 
     @Test

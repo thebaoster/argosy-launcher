@@ -2955,4 +2955,6 @@
     <string name="settings_storage_esde_backfill_empty">Keine installierten Spiele, für die Cover geschrieben werden können</string>
     <string name="settings_storage_esde_backfill_unwritable">Kann nicht in %1$s schreiben</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Wähle zuerst den ES-DE-Medienordner</string>
+    <string name="settings_storage_switch_addons_title">Switch-Updates und DLC laden</string>
+    <string name="settings_storage_switch_addons_subtitle">Wenn ein Switch-Spiel von RomM heruntergeladen wird, auch das neueste Update und alle DLC herunterladen und sie unter dem Spiel statt als eigene Spiele anzeigen.</string>
 </resources>

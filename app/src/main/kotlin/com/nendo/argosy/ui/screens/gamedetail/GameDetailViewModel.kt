@@ -1430,7 +1430,8 @@ class GameDetailViewModel @Inject constructor(
             platformSlug = state.game?.platformSlug,
             launchDisplayCount = state.launchDisplayNumbers.size,
             offersDownload = state.stream?.leads == true,
-            hasMusic = state.hasGameMusic
+            hasMusic = state.hasGameMusic,
+            isSwitchBase = state.game?.isSwitchBase == true
         )
     }
 
@@ -1524,6 +1525,11 @@ class GameDetailViewModel @Inject constructor(
             MoreOptionAction.SelectVariant -> showVariantPickerFromMenu()
             MoreOptionAction.ActiveVariant -> showActiveVariantChooser()
             MoreOptionAction.Files -> showFilesPicker()
+            MoreOptionAction.GetSwitchAddons -> {
+                toggleMoreOptions()
+                val gameId = currentGameId
+                downloadDelegate.pullSwitchAddons(viewModelScope, gameId) { loadGame(gameId) }
+            }
             MoreOptionAction.RefreshData -> refreshAndroidOrRommData()
             MoreOptionAction.RefreshTitleId -> refreshTitleId()
             MoreOptionAction.SpeedrunSplits -> {

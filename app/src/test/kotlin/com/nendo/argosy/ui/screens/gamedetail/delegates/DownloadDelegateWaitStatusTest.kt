@@ -36,7 +36,8 @@ class DownloadDelegateWaitStatusTest {
         gameRepository = mockk(relaxed = true),
         gameFileDao = mockk(relaxed = true),
         filePickerFlow = mockk(relaxed = true),
-        artSourceRecorder = mockk(relaxed = true)
+        artSourceRecorder = mockk(relaxed = true),
+        switchAddonPuller = mockk(relaxed = true)
     )
     private val progress = DownloadProgress(
         id = 1,

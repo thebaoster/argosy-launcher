@@ -107,6 +107,37 @@ class RomMGameFileSyncTest {
     }
 
     @Test
+    fun `a row another game holds for the same server file is never taken over`() = runTest {
+        val captured = slot<List<GameFileEntity>>()
+        coEvery { gameFileDao.insertAll(capture(captured)) } returns Unit
+        coEvery { gameFileDao.getByRommFileIds(any()) } returns listOf(
+            GameFileEntity(
+                id = 77L,
+                gameId = 2L,
+                rommFileId = 1L,
+                romId = 11607L,
+                fileName = "Super Mario Odyssey [0100000000010800][v65536].nsp",
+                filePath = "roms/switch",
+                category = VariantCategory.UPDATE.key,
+                fileSize = 1024L,
+                localPath = "/roms/switch/Base/update/Super Mario Odyssey [0100000000010800][v65536].nsp"
+            )
+        )
+
+        sync.sync(
+            gameId = 1L,
+            rom = rom(listOf(file(1, "Super Mario Odyssey [0100000000010800][v65536].nsp", "game"))),
+            platformSlug = "switch",
+            fileListIsAuthoritative = true
+        )
+
+        val row = captured.captured.single()
+        assertEquals(0L, row.id)
+        assertEquals(1L, row.gameId)
+        assertEquals(null, row.localPath)
+    }
+
+    @Test
     fun `a response carrying no files leaves existing rows alone`() = runTest {
         sync.sync(1L, rom(emptyList()), "switch", fileListIsAuthoritative = false)
 

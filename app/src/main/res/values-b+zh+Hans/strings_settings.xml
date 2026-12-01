@@ -2872,4 +2872,6 @@
     <string name="settings_storage_esde_backfill_empty">没有可写入封面的已安装游戏</string>
     <string name="settings_storage_esde_backfill_unwritable">无法写入 %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">请先选择 ES-DE 媒体文件夹</string>
+    <string name="settings_storage_switch_addons_title">拉取 Switch 更新和 DLC</string>
+    <string name="settings_storage_switch_addons_subtitle">从 RomM 下载 Switch 游戏时，同时下载其最新更新和全部 DLC，并将它们归入该游戏，而不是作为单独的游戏显示。</string>
 </resources>

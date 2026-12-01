@@ -4582,6 +4582,12 @@ object Migration_236_237 : Migration(236, 237) {
     }
 }
 
+object Migration_237_238 : Migration(237, 238) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL("ALTER TABLE `games` ADD COLUMN `isSwitchAddon` INTEGER NOT NULL DEFAULT 0")
+    }
+}
+
 object Migration_203_204 : Migration(203, 204) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(

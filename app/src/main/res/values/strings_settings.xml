@@ -1964,6 +1964,11 @@
     <string name="settings_storage_esde_backfill_unwritable">Cannot write to %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Pick the ES-DE media folder first</string>
 
+    <!-- Row title. Verb phrase: download a Switch game's update and DLC along with it. Switch is the
+         console name and DLC means downloadable content; keep both untranslated, and RomM too. -->
+    <string name="settings_storage_switch_addons_title">Pull Switch Updates and DLC</string>
+    <string name="settings_storage_switch_addons_subtitle">When a Switch game downloads from RomM, also download its newest update and all of its DLC, and list them under the game instead of as separate games.</string>
+
     <!-- Row that empties the library records. Verb phrase. -->
     <string name="settings_storage_reset_library_title">Reset Library</string>
     <!-- Second line of that row. -->

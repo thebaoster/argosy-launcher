@@ -3032,4 +3032,6 @@
     <string name="settings_storage_esde_backfill_empty">No hay juegos instalados para los que escribir portadas</string>
     <string name="settings_storage_esde_backfill_unwritable">No se puede escribir en %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Primero elige la carpeta de medios de ES-DE</string>
+    <string name="settings_storage_switch_addons_title">Descargar actualizaciones y DLC de Switch</string>
+    <string name="settings_storage_switch_addons_subtitle">Cuando se descarga un juego de Switch desde RomM, descarga también su actualización más reciente y todo su DLC, y muéstralos dentro del juego en lugar de como juegos separados.</string>
 </resources>

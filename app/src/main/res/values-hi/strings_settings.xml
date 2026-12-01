@@ -2946,4 +2946,6 @@
     <string name="settings_storage_esde_backfill_empty">कवर लिखने के लिए कोई इंस्टॉल किया गया गेम नहीं</string>
     <string name="settings_storage_esde_backfill_unwritable">%1$s में नहीं लिख सकते</string>
     <string name="settings_storage_esde_backfill_no_media_dir">पहले ES-DE मीडिया फ़ोल्डर चुनें</string>
+    <string name="settings_storage_switch_addons_title">Switch अपडेट और DLC लाएं</string>
+    <string name="settings_storage_switch_addons_subtitle">जब RomM से कोई Switch गेम डाउनलोड हो, तो उसका नवीनतम अपडेट और सभी DLC भी डाउनलोड करें, और उन्हें अलग गेम के बजाय उसी गेम के अंतर्गत दिखाएं।</string>
 </resources>

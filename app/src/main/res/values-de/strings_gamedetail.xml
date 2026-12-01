@@ -614,4 +614,9 @@
     <string name="gamedetail_footer_play_resume_game">Fortsetzen</string>
     <string name="gamedetail_footer_play_closing_game">Speichert</string>
     <string name="gamedetail_footer_close_game">Spiel schließen</string>
+    <string name="gamedetail_more_options_switch_addons">Updates und DLC holen</string>
+    <string name="gamedetail_notice_switch_addons_queued">Update- und DLC-Dateien in Warteschlange: %1$d</string>
+    <string name="gamedetail_notice_switch_addons_up_to_date">Update und DLC bereits heruntergeladen</string>
+    <string name="gamedetail_notice_switch_addons_none">RomM hat kein Update und keinen DLC für dieses Spiel</string>
+    <string name="gamedetail_notice_switch_addons_failed">Update und DLC konnten auf RomM nicht gesucht werden</string>
 </resources>

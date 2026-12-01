@@ -623,6 +623,9 @@
     <!-- Row in the options menu. Noun, plural: opens the list of the game's downloadable files so
          individual ones can be added or removed. -->
     <string name="gamedetail_more_options_files">Files</string>
+    <!-- Row in the options menu of an installed Switch game. Verb phrase: downloads the game's newest
+         update and its DLC from RomM. DLC means downloadable content; keep it and RomM untranslated. -->
+    <string name="gamedetail_more_options_switch_addons">Get Updates and DLC</string>
     <!-- Row in the options menu. Verb phrase: fetches this game's description, artwork and scores
          from the server again. -->
     <string name="gamedetail_more_options_refresh_data">Refresh Game Data</string>
@@ -1288,6 +1291,14 @@
     <string name="gamedetail_notice_variant_local_only">Cannot download local-only variant</string>
     <!-- Brief message when an edition starts downloading. %1$s is the file's name. -->
     <string name="gamedetail_notice_downloading_variant">Downloading %1$s</string>
+    <!-- Brief message after the update and DLC lookup queued downloads. %1$d is how many files. -->
+    <string name="gamedetail_notice_switch_addons_queued">Update and DLC files queued: %1$d</string>
+    <!-- Brief message when the game's update and DLC are all on this device already. -->
+    <string name="gamedetail_notice_switch_addons_up_to_date">Update and DLC already downloaded</string>
+    <!-- Brief message when the server lists no update or DLC for this game. RomM is the server app name. -->
+    <string name="gamedetail_notice_switch_addons_none">RomM has no update or DLC for this game</string>
+    <!-- Brief message when the server could not be asked for the game's update and DLC. -->
+    <string name="gamedetail_notice_switch_addons_failed">Could not look up update and DLC on RomM</string>
     <!-- Brief message counting files queued by the manage-files panel. %1$d is how many. -->
     <plurals name="gamedetail_notice_files_queued">
         <item quantity="one">%1$d queued</item>

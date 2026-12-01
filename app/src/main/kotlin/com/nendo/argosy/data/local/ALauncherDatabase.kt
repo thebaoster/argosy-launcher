@@ -202,7 +202,7 @@ import com.nendo.argosy.data.local.entity.SteamLicenseEntity
         com.nendo.argosy.data.local.entity.MusicPlaylistOrderEntity::class,
         com.nendo.argosy.data.local.entity.EsdeCoverEntity::class
     ],
-    version = 237,
+    version = 238,
     exportSchema = true
 )
 @TypeConverters(Converters::class)

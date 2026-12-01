@@ -244,4 +244,7 @@
     <string name="notif_controller_battery_low_title">Низкий заряд</string>
     <string name="notif_esde_covers_unwritable_title">Обложка ES-DE не записана</string>
     <string name="notif_esde_covers_unwritable_subtitle">Не удаётся записать в %1$s</string>
+    <string name="notif_switch_addons_queued_title">Загрузка обновления и DLC для Switch</string>
+    <string name="notif_switch_addons_queued_subtitle">%1$s - файлов в очереди: %2$d</string>
+    <string name="notif_switch_addons_failed_title">Не удалось найти обновление и DLC для Switch</string>
 </resources>

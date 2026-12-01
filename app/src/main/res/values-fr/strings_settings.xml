@@ -3020,4 +3020,6 @@
     <string name="settings_storage_esde_backfill_empty">Aucun jeu installé pour lequel écrire des jaquettes</string>
     <string name="settings_storage_esde_backfill_unwritable">Impossible d\'écrire dans %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Choisissez d\'abord le dossier de médias ES-DE</string>
+    <string name="settings_storage_switch_addons_title">Récupérer les mises à jour et DLC Switch</string>
+    <string name="settings_storage_switch_addons_subtitle">Quand un jeu Switch est téléchargé depuis RomM, télécharger aussi sa dernière mise à jour et tous ses DLC, et les afficher sous le jeu plutôt que comme des jeux séparés.</string>
 </resources>

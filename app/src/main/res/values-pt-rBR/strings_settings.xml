@@ -4322,4 +4322,6 @@
     <string name="settings_storage_esde_backfill_empty">Nenhum jogo instalado para gravar capas</string>
     <string name="settings_storage_esde_backfill_unwritable">Não é possível gravar em %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Escolha primeiro a pasta de mídia do ES-DE</string>
+    <string name="settings_storage_switch_addons_title">Baixar atualizações e DLC do Switch</string>
+    <string name="settings_storage_switch_addons_subtitle">Quando um jogo de Switch é baixado do RomM, baixa também a atualização mais recente e todos os DLC, e os mostra dentro do jogo em vez de como jogos separados.</string>
 </resources>

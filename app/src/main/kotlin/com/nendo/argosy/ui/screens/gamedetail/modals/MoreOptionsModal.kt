@@ -40,6 +40,7 @@ import com.nendo.argosy.ui.screens.gamedetail.GameDetailUi
 import com.nendo.argosy.ui.screens.gamedetail.MoreOptionAction
 import com.nendo.argosy.ui.screens.gamedetail.MoreOptionsContext
 import com.nendo.argosy.ui.screens.gamedetail.buildMoreOptions
+import com.nendo.argosy.ui.screens.gamedetail.isSwitchBase
 import com.nendo.argosy.ui.screens.gamedetail.components.OptionItem
 
 private sealed interface MoreMenuEntry {
@@ -126,6 +127,11 @@ private fun MoreOptionAction.toMenuEntry(
         context.getString(R.string.gamedetail_more_options_files),
         action = this
     )
+    MoreOptionAction.GetSwitchAddons -> MoreMenuEntry.Option(
+        Icons.Default.Download,
+        context.getString(R.string.gamedetail_more_options_switch_addons),
+        action = this
+    )
     MoreOptionAction.RefreshData -> MoreMenuEntry.Option(
         Icons.Default.Refresh,
         context.getString(R.string.gamedetail_more_options_refresh_data),
@@ -208,7 +214,8 @@ fun MoreOptionsModal(
             platformSlug = game.platformSlug,
             launchDisplayCount = launchDisplayNumbers.size,
             offersDownload = offersDownload,
-            hasMusic = hasMusic
+            hasMusic = hasMusic,
+            isSwitchBase = game.isSwitchBase
         )
     )
 

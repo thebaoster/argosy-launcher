@@ -217,4 +217,7 @@
     <string name="notif_controller_battery_low_title">控制器電量低</string>
     <string name="notif_esde_covers_unwritable_title">未寫入 ES-DE 封面</string>
     <string name="notif_esde_covers_unwritable_subtitle">無法寫入 %1$s</string>
+    <string name="notif_switch_addons_queued_title">正在下載 Switch 更新與 DLC</string>
+    <string name="notif_switch_addons_queued_subtitle">%1$s - 已排入檔案：%2$d</string>
+    <string name="notif_switch_addons_failed_title">查詢 Switch 更新與 DLC 失敗</string>
 </resources>
