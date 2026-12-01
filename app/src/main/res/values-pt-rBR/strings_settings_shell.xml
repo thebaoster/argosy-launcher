@@ -482,4 +482,5 @@
     <string name="settings_shell_footer_local_only_location">Local</string>
     <string name="settings_shell_header_storage_local_only">JOGOS SOMENTE LOCAIS</string>
 
+    <string name="settings_shell_filebrowser_esde_media_title">Pasta downloaded_media do ES-DE</string>
 </resources>

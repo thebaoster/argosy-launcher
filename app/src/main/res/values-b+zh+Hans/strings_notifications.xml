@@ -215,4 +215,6 @@
         <item quantity="other">%1$d 个已断开</item>
     </plurals>
     <string name="notif_controller_battery_low_title">手柄电量低</string>
+    <string name="notif_esde_covers_unwritable_title">未写入 ES-DE 封面</string>
+    <string name="notif_esde_covers_unwritable_subtitle">无法写入 %1$s</string>
 </resources>

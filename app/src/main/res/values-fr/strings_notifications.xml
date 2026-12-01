@@ -233,4 +233,6 @@
         <item quantity="other">%1$d déconnectées</item>
     </plurals>
     <string name="notif_controller_battery_low_title">Batterie faible</string>
+    <string name="notif_esde_covers_unwritable_title">Jaquette ES-DE non écrite</string>
+    <string name="notif_esde_covers_unwritable_subtitle">Impossible d\'écrire dans %1$s</string>
 </resources>

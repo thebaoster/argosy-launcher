@@ -461,4 +461,6 @@
         <item quantity="other">%1$d desconectados</item>
     </plurals>
     <string name="notif_controller_battery_low_title">Bateria baixa</string>
+    <string name="notif_esde_covers_unwritable_title">Capa do ES-DE não gravada</string>
+    <string name="notif_esde_covers_unwritable_subtitle">Não é possível gravar em %1$s</string>
 </resources>

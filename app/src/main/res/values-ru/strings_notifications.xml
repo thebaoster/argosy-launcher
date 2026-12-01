@@ -242,4 +242,6 @@
         <item quantity="other">%1$d отключено</item>
     </plurals>
     <string name="notif_controller_battery_low_title">Низкий заряд</string>
+    <string name="notif_esde_covers_unwritable_title">Обложка ES-DE не записана</string>
+    <string name="notif_esde_covers_unwritable_subtitle">Не удаётся записать в %1$s</string>
 </resources>
