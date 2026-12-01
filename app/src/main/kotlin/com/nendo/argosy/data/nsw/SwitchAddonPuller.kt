@@ -101,7 +101,7 @@ class SwitchAddonPuller @Inject constructor(
                 "update=${family.update?.fileName} dlc=${family.dlc.size} candidates=${candidates.size}"
         )
 
-        val rows = reconcileRows(game, family)
+        val rows = reconcilePulledRows(game, family)
         if (family.files.isEmpty()) return SwitchAddonPullResult.NoneFound
         val missing = rows.filterNot { it.isLocallyPresent() }
         if (missing.isEmpty()) return SwitchAddonPullResult.UpToDate
@@ -112,12 +112,12 @@ class SwitchAddonPuller @Inject constructor(
 
     private suspend fun familyCandidates(baseRom: RomMRom, baseId: ULong): List<SwitchAddonCandidate>? {
         val prefix = SwitchTitleFamily.searchPrefix(baseId)
-        val searched = listRoms(baseRom.platformId, prefix, SEARCH_PAGE_SIZE) ?: return null
+        val searched = listShownAndHiddenRoms(baseRom.platformId, prefix, SEARCH_PAGE_SIZE) ?: return null
         val roms = if (searched.any { it.id == baseRom.id }) {
             searched
         } else {
             Logger.info(TAG, "Search for $prefix did not list rom ${baseRom.id}; listing platform ${baseRom.platformId}")
-            listRoms(baseRom.platformId, null, PLATFORM_PAGE_SIZE) ?: return null
+            listShownAndHiddenRoms(baseRom.platformId, null, PLATFORM_PAGE_SIZE) ?: return null
         }
         return roms.filter { it.id != baseRom.id }.flatMap { rom ->
             rom.files.orEmpty().filter { it.isGameContent }.map { file ->
@@ -132,11 +132,7 @@ class SwitchAddonPuller @Inject constructor(
         }
     }
 
-    /**
-     * Every rom RomM lists for [platformId] and [searchTerm], the ones this account has hidden
-     * included: one listing of the shown roms and one of the hidden ones.
-     */
-    private suspend fun listRoms(platformId: Long, searchTerm: String?, pageSize: Int): List<RomMRom>? {
+    private suspend fun listShownAndHiddenRoms(platformId: Long, searchTerm: String?, pageSize: Int): List<RomMRom>? {
         val shown = listPages(platformId, searchTerm, pageSize, hidden = false) ?: return null
         val hidden = listPages(platformId, searchTerm, pageSize, hidden = true) ?: run {
             Logger.warn(TAG, "Hidden roms not listed for platform $platformId; using shown roms only")
@@ -179,12 +175,7 @@ class SwitchAddonPuller @Inject constructor(
         return roms
     }
 
-    /**
-     * Makes [family] the base game's pulled update and DLC rows and returns them. A pulled row the
-     * family no longer names is dropped while it is not on disk. A file the base rom already carries
-     * under the same name and size is not added twice.
-     */
-    private suspend fun reconcileRows(game: GameEntity, family: SwitchFamily): List<GameFileEntity> {
+    private suspend fun reconcilePulledRows(game: GameEntity, family: SwitchFamily): List<GameFileEntity> {
         val existing = gameFileDao.getFilesForGame(game.id)
         val chosenFileIds = family.files.mapTo(HashSet()) { it.fileId }
         existing.filter { it.isPulledAddon(game) && it.rommFileId !in chosenFileIds }.forEach { row ->
