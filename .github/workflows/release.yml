@@ -44,8 +44,10 @@ jobs:
         run: |
           name=$(grep -m1 'versionName = ' app/build.gradle.kts | sed 's/.*"\(.*\)".*/\1/')
           if [ "v$name" != "$GITHUB_REF_NAME" ]; then echo "Tag $GITHUB_REF_NAME does not match versionName $name"; exit 1; fi
+      - name: Give the build enough memory for R8
+        run: sed -i 's/^org.gradle.jvmargs=.*/org.gradle.jvmargs=-Xmx10g -XX:+UseParallelGC -Dfile.encoding=UTF-8/' gradle.properties
       - name: Build release APKs
-        run: ./gradlew assembleRelease -PallAbis -PquayPassOff "-Dorg.gradle.jvmargs=-Xmx6g -XX:+UseParallelGC -Dfile.encoding=UTF-8"
+        run: ./gradlew assembleRelease -PallAbis -PquayPassOff -Pkotlin.compiler.execution.strategy=in-process
       - name: Name the APKs for the updater
         run: |
           out=app/build/outputs/apk/release
