@@ -3,7 +3,10 @@ package com.nendo.argosy.data.frontend
 import org.w3c.dom.Document
 import org.w3c.dom.Element
 import org.w3c.dom.Node
+import org.xml.sax.InputSource
 import java.io.File
+import java.io.StringReader
+import java.io.StringWriter
 import java.util.Locale
 import javax.xml.XMLConstants
 import javax.xml.parsers.DocumentBuilderFactory
@@ -46,9 +49,15 @@ data class EsdeGamelistEntry(
 /**
  * Reads and edits ES-DE's `gamelists/<system>/gamelist.xml`. Only adds entries that are missing
  * and only removes the ones it is told to, leaving every other node and its formatting as found.
+ *
+ * ES-DE's file is not a single-rooted XML document: a system with a chosen alternative emulator
+ * has an `<alternativeEmulator>` element beside `<gameList>`. The file is therefore parsed inside a
+ * wrapper element that is stripped again on write, so those siblings survive untouched.
  */
 object EsdeGamelistFile {
     private const val ROOT = "gameList"
+    private const val WRAPPER = "argosy-esde-gamelist"
+    private const val DECLARATION = "<?xml version=\"1.0\"?>"
     private const val PATH = "path"
     private const val ENTRY_INDENT = "\n\t"
     private const val FIELD_INDENT = "\n\t\t"
@@ -62,7 +71,7 @@ object EsdeGamelistFile {
      */
     fun addMissing(file: File, entries: List<EsdeGamelistEntry>): List<String> {
         val document = if (file.isFile) parse(file) else newDocument()
-        val root = document.documentElement
+        val root = gameList(document)
         val listed = listedPaths(root)
         val missing = entries
             .filter { (it.kind to normalize(it.path)) !in listed }
@@ -87,7 +96,7 @@ object EsdeGamelistFile {
         if (!file.isFile) return 0
         val targets = paths.map(::normalize).toSet()
         val document = parse(file)
-        val root = document.documentElement
+        val root = gameList(document)
         val doomed = childElements(root).filter { element ->
             element.tagName in ENTRY_TAGS && normalize(childText(element, PATH)) in targets
         }
@@ -103,7 +112,7 @@ object EsdeGamelistFile {
     }
 
     fun listedPaths(file: File): Set<Pair<EsdeGamelistKind, String>> =
-        if (file.isFile) listedPaths(parse(file).documentElement) else emptySet()
+        if (file.isFile) listedPaths(gameList(parse(file))) else emptySet()
 
     /**
      * ES-DE's form of a ROM-relative path: forward slashes, `./` prefix.
@@ -162,10 +171,26 @@ object EsdeGamelistFile {
     private fun childText(parent: Element, tag: String): String? =
         childElements(parent).firstOrNull { it.tagName == tag }?.textContent
 
-    private fun parse(file: File): Document = builderFactory().newDocumentBuilder().parse(file)
+    /**
+     * The `<gameList>` element, added at the end of the file when it has none yet.
+     */
+    private fun gameList(document: Document): Element {
+        val wrapper = document.documentElement
+        childElements(wrapper).firstOrNull { it.tagName == ROOT }?.let { return it }
+        val list = document.createElement(ROOT)
+        wrapper.appendChild(list)
+        wrapper.appendChild(document.createTextNode("\n"))
+        return list
+    }
+
+    private fun parse(file: File): Document {
+        val text = file.readText(Charsets.UTF_8).removePrefix("\uFEFF")
+        val body = if (text.trimStart().startsWith("<?xml")) text.substringAfter("?>") else text
+        return builderFactory().newDocumentBuilder().parse(InputSource(StringReader("<$WRAPPER>$body</$WRAPPER>")))
+    }
 
     private fun newDocument(): Document = builderFactory().newDocumentBuilder().newDocument().apply {
-        appendChild(createElement(ROOT))
+        appendChild(createElement(WRAPPER).apply { appendChild(createTextNode("\n")) })
     }
 
     private fun builderFactory(): DocumentBuilderFactory = DocumentBuilderFactory.newInstance().apply {
@@ -178,16 +203,19 @@ object EsdeGamelistFile {
      * Writes through a sibling temp file and a rename, so ES-DE never reads a half-written list.
      */
     private fun write(document: Document, file: File) {
-        document.xmlStandalone = true
         val dir = file.absoluteFile.parentFile
         if (!dir.isDirectory && !dir.mkdirs()) throw java.io.IOException("Cannot create ${dir.path}")
         val staged = File(dir, ".${file.name}.argosy")
         val transformer = TransformerFactory.newInstance().newTransformer().apply {
             setOutputProperty(OutputKeys.ENCODING, "UTF-8")
             setOutputProperty(OutputKeys.INDENT, "no")
-            setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "no")
+            setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes")
         }
-        staged.outputStream().use { transformer.transform(DOMSource(document), StreamResult(it)) }
+        val wrapped = StringWriter().also { transformer.transform(DOMSource(document), StreamResult(it)) }.toString()
+        // XML parsing turns every line break into \n; some serializers write them back as the
+        // platform separator, so they are put back to the \n ES-DE writes on Android.
+        val body = wrapped.replace("\r\n", "\n").removePrefix("<$WRAPPER>").removeSuffix("</$WRAPPER>")
+        staged.writeText(DECLARATION + body, Charsets.UTF_8)
         if (file.exists() && !file.delete()) {
             staged.delete()
             throw java.io.IOException("Cannot replace ${file.path}")

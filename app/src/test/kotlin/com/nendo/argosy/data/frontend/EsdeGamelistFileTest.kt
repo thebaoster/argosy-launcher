@@ -164,6 +164,57 @@ class EsdeGamelistFileTest {
     }
 
     @Test
+    fun `keeps ES-DE's alternative emulator block beside the game list`() {
+        val file = gamelist(
+            """
+            <?xml version="1.0"?>
+            <alternativeEmulator>
+            	<label>ARMSX2 (Standalone)</label>
+            </alternativeEmulator>
+            <gameList>
+            	<game>
+            		<path>./Midnight Club 3 - DUB Edition Remix (Europe).iso</path>
+            		<name>Midnight Club 3: DUB Edition Remix</name>
+            	</game>
+            </gameList>
+            """.trimIndent() + "\n"
+        )
+
+        val added = EsdeGamelistFile.addMissing(
+            file,
+            listOf(EsdeGamelistEntry(EsdeGamelistKind.GAME, "./Shadow of the Colossus (USA).chd", quest))
+        )
+
+        assertEquals(listOf("./Shadow of the Colossus (USA).chd"), added)
+        val text = file.readText()
+        assertTrue(text.startsWith("<?xml version=\"1.0\"?>\n<alternativeEmulator>\n\t<label>ARMSX2 (Standalone)</label>"))
+        assertTrue(text.contains("<name>Midnight Club 3: DUB Edition Remix</name>"))
+        assertFalse(text.contains("argosy-esde-gamelist"))
+        assertEquals(1, Regex("<gameList>").findAll(text).count())
+        assertEquals(
+            setOf(
+                EsdeGamelistKind.GAME to "./Midnight Club 3 - DUB Edition Remix (Europe).iso",
+                EsdeGamelistKind.GAME to "./Shadow of the Colossus (USA).chd"
+            ),
+            EsdeGamelistFile.listedPaths(file)
+        )
+
+        assertEquals(1, EsdeGamelistFile.remove(file, listOf("./Shadow of the Colossus (USA).chd")))
+        assertTrue(file.readText().contains("<label>ARMSX2 (Standalone)</label>"))
+    }
+
+    @Test
+    fun `adds a game list to a file that only has an alternative emulator block`() {
+        val file = gamelist("<?xml version=\"1.0\"?>\n<alternativeEmulator>\n\t<label>PPSSPP</label>\n</alternativeEmulator>\n")
+
+        EsdeGamelistFile.addMissing(file, questEntries())
+
+        val text = file.readText()
+        assertTrue(text.contains("<label>PPSSPP</label>"))
+        assertEquals(2, EsdeGamelistFile.listedPaths(file).size)
+    }
+
+    @Test
     fun `removing from a missing gamelist does nothing`() {
         assertEquals(0, EsdeGamelistFile.remove(gamelist(text = null), listOf("./Game.nsp")))
     }
