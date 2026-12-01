@@ -22,14 +22,15 @@ private const val TAG = "SwitchAddonDownloadObserver"
 private const val NOTICE_KEY_PREFIX = "switch-addons-"
 
 /**
- * Pulls a Switch game's update and DLC once its base game download completes, on every completion
- * path [DownloadManager.completionEvents] reports, and re-applies library visibility when Pull
- * Switch Updates and DLC is switched on or off.
+ * Pulls a Switch game's update and DLC once its base game download completes, unpacks each add-on
+ * that arrives compressed, and re-applies library visibility when Pull Switch Updates and DLC is
+ * switched on or off.
  */
 @Singleton
 class SwitchAddonDownloadObserver @Inject constructor(
     private val downloadManager: DownloadManager,
     private val puller: SwitchAddonPuller,
+    private val unpacker: SwitchAddonUnpacker,
     private val gameDao: GameDao,
     private val siblingGroupRepository: SiblingGroupRepository,
     private val preferencesRepository: UserPreferencesRepository,
@@ -40,7 +41,10 @@ class SwitchAddonDownloadObserver @Inject constructor(
     fun start() {
         scope.launch {
             downloadManager.completionEvents.collect { event ->
-                if (event.isBaseGame && !event.isDiscDownload) scope.launch { pullFor(event.gameId) }
+                when {
+                    event.isBaseGame && !event.isDiscDownload -> scope.launch { pullFor(event.gameId) }
+                    !event.isBaseGame -> scope.launch { unpacker.unpack(event.gameId, event.localPath) }
+                }
             }
         }
         scope.launch {

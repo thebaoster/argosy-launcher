@@ -54,7 +54,8 @@ class SwitchAddonPuller @Inject constructor(
     private val apiClient: RomMApiClient,
     private val downloadManager: DownloadManager,
     private val coverWriter: EsdeCoverWriter,
-    private val preferencesRepository: UserPreferencesRepository
+    private val preferencesRepository: UserPreferencesRepository,
+    private val unpacker: SwitchAddonUnpacker
 ) {
     private val lock = Mutex()
 
@@ -79,6 +80,7 @@ class SwitchAddonPuller @Inject constructor(
         if (game.localPath == null || !ZipExtractor.isNswPlatform(game.platformSlug)) {
             return SwitchAddonPullResult.NotApplicable
         }
+        unpacker.unpackDownloaded(gameId)
         if (SwitchTitleFamily.titleIdOf(game.rommFileName.orEmpty())?.let(SwitchTitleFamily::isBaseId) == false) {
             return SwitchAddonPullResult.NotApplicable
         }

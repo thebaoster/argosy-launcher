@@ -90,7 +90,7 @@ class SwitchAddonPullerTest {
         coEvery { coverWriter.writeForGame(any()) } returns EsdeCoverResult.Disabled
         puller = SwitchAddonPuller(
             gameDao, gameFileDao, mockk<GameArtDao>(relaxed = true), apiClient, downloadManager,
-            coverWriter, preferences
+            coverWriter, preferences, mockk<SwitchAddonUnpacker>(relaxed = true)
         )
         coEvery { gameDao.getById(1L) } answers { game }
         coEvery { apiClient.getRom(100L) } answers { RomMResult.Success(rom(100L, game.rommFileName!!)) }
