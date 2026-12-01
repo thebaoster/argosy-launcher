@@ -26,6 +26,8 @@ data class StoragePreferences(
     val stageDownloadsInternally: Boolean = true,
     val folderNameFromRom: Boolean = false,
     val platformFoldersFromServer: Boolean = false,
+    val esdeCoversEnabled: Boolean = false,
+    val esdeMediaPath: String? = null,
     val customBiosPath: String? = null,
     val weeklyIntegrityCheckEnabled: Boolean = true,
     val lastIntegrityCheckTime: Long? = null,
@@ -48,6 +50,8 @@ class StoragePreferencesRepository @Inject constructor(
         val STAGE_DOWNLOADS_INTERNALLY = booleanPreferencesKey("stage_downloads_internally")
         val FOLDER_NAME_FROM_ROM = booleanPreferencesKey("folder_name_from_rom")
         val PLATFORM_FOLDERS_FROM_SERVER = booleanPreferencesKey("platform_folders_from_server")
+        val ESDE_COVERS_ENABLED = booleanPreferencesKey("esde_covers_enabled")
+        val ESDE_MEDIA_PATH = stringPreferencesKey("esde_media_path")
         val CUSTOM_BIOS_PATH = stringPreferencesKey("custom_bios_path")
         val WEEKLY_INTEGRITY_CHECK = booleanPreferencesKey("weekly_integrity_check_enabled")
         val LAST_INTEGRITY_CHECK = longPreferencesKey("last_integrity_check_time")
@@ -70,6 +74,8 @@ class StoragePreferencesRepository @Inject constructor(
             stageDownloadsInternally = prefs[Keys.STAGE_DOWNLOADS_INTERNALLY] ?: true,
             folderNameFromRom = prefs[Keys.FOLDER_NAME_FROM_ROM] ?: false,
             platformFoldersFromServer = prefs[Keys.PLATFORM_FOLDERS_FROM_SERVER] ?: false,
+            esdeCoversEnabled = prefs[Keys.ESDE_COVERS_ENABLED] ?: false,
+            esdeMediaPath = prefs[Keys.ESDE_MEDIA_PATH]?.takeIf { it.isNotBlank() },
             customBiosPath = prefs[Keys.CUSTOM_BIOS_PATH],
             weeklyIntegrityCheckEnabled = prefs[Keys.WEEKLY_INTEGRITY_CHECK] ?: true,
             lastIntegrityCheckTime = prefs[Keys.LAST_INTEGRITY_CHECK],
@@ -139,6 +145,17 @@ class StoragePreferencesRepository @Inject constructor(
 
     suspend fun setPlatformFoldersFromServer(enabled: Boolean) {
         dataStore.edit { it[Keys.PLATFORM_FOLDERS_FROM_SERVER] = enabled }
+    }
+
+    suspend fun setEsdeCoversEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.ESDE_COVERS_ENABLED] = enabled }
+    }
+
+    suspend fun setEsdeMediaPath(path: String?) {
+        dataStore.edit { prefs ->
+            if (path != null) prefs[Keys.ESDE_MEDIA_PATH] = path
+            else prefs.remove(Keys.ESDE_MEDIA_PATH)
+        }
     }
 
     suspend fun setCustomBiosPath(path: String?) {

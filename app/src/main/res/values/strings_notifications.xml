@@ -60,6 +60,11 @@
     <string name="notif_storage_folder_names_failed_title">Platform folders unchanged</string>
     <string name="notif_storage_folder_names_failed_subtitle">Could not move %1$s</string>
 
+    <!-- Notice after a download when its cover could not be copied into ES-DE's media folder. ES-DE is an app name. -->
+    <string name="notif_esde_covers_unwritable_title">ES-DE cover not written</string>
+    <!-- %1$s is a folder path. -->
+    <string name="notif_esde_covers_unwritable_subtitle">Cannot write to %1$s</string>
+
     <!-- Persistent notification title while a platform's downloaded files and library
          entries are being deleted. %1$s is the platform display name. Present participle,
          "Purge" here is a verb (to delete completely). -->

@@ -64,6 +64,7 @@ import com.nendo.argosy.ui.components.volumeMeterCategoryColors
 import com.nendo.argosy.ui.primitives.FocusIndicators
 import com.nendo.argosy.ui.primitives.argosyFocusIndicators
 import com.nendo.argosy.ui.screens.settings.ConnectionStatus
+import com.nendo.argosy.ui.screens.settings.EsdeBackfillStatus
 import com.nendo.argosy.ui.screens.settings.SettingsSection
 import com.nendo.argosy.ui.screens.settings.SettingsUiState
 import com.nendo.argosy.ui.screens.settings.SettingsViewModel
@@ -80,13 +81,15 @@ import com.nendo.argosy.util.formatBytes
 internal data class StorageLayoutState(
     val steamVisible: Boolean,
     val mediaVisible: Boolean,
-    val remoteInstallsLocked: Boolean
+    val remoteInstallsLocked: Boolean,
+    val esdeCoversEnabled: Boolean
 ) {
     companion object {
         fun from(state: SettingsUiState) = StorageLayoutState(
             steamVisible = storageSteamVisible(state),
             mediaVisible = storageMediaVisible(state),
-            remoteInstallsLocked = storageRemoteInstallsLocked(state)
+            remoteInstallsLocked = storageRemoteInstallsLocked(state),
+            esdeCoversEnabled = state.esdeCovers.enabled
         )
     }
 }
@@ -163,6 +166,19 @@ internal sealed class StorageItem(
         Row("folderNameFromRom", "downloads", R.string.settings_storage_folder_name_from_rom_title)
     data object PlatformFoldersFromServer :
         Row("platformFoldersFromServer", "downloads", R.string.settings_storage_platform_folders_from_server_title)
+    data object EsdeCovers : Row("esdeCovers", "downloads", R.string.settings_storage_esde_covers_title)
+    data object EsdeMediaPath : Row(
+        "esdeMediaPath",
+        "downloads",
+        R.string.settings_storage_esde_media_path_title,
+        { it.esdeCoversEnabled }
+    )
+    data object EsdeBackfill : Row(
+        "esdeBackfill",
+        "downloads",
+        R.string.settings_storage_esde_backfill_title,
+        { it.esdeCoversEnabled }
+    )
 
     data object ResetLibrary : Row("resetLibrary", "danger", R.string.settings_storage_reset_library_title)
     data object HardReset : Row("hardReset", "danger", R.string.settings_storage_hard_reset_title)
@@ -186,6 +202,7 @@ internal sealed class StorageItem(
                 AutoStartDownloads,
                 Threshold, InternalStaging,
                 FolderNameFromRom, PlatformFoldersFromServer,
+                EsdeCovers, EsdeMediaPath, EsdeBackfill,
                 DangerSpacer, DangerHeader, ResetLibrary, HardReset
             )
     }
@@ -225,6 +242,7 @@ internal fun StorageItem.isResettableFolder(state: SettingsUiState): Boolean = w
     StorageItem.BiosFolder -> state.bios.customBiosPath != null && !state.bios.isBiosMigrating
     StorageItem.BuiltinSavePath -> state.builtinVideo.isCustomSavePath
     StorageItem.BuiltinStatePath -> state.builtinVideo.isCustomStatePath
+    StorageItem.EsdeMediaPath -> state.esdeCovers.customMediaPath != null
     else -> false
 }
 
@@ -235,6 +253,7 @@ internal fun resetStorageFolder(item: StorageItem, viewModel: SettingsViewModel)
         StorageItem.BiosFolder -> viewModel.resetBiosToDefault()
         StorageItem.BuiltinSavePath -> viewModel.resetBuiltinSavePath()
         StorageItem.BuiltinStatePath -> viewModel.resetBuiltinStatePath()
+        StorageItem.EsdeMediaPath -> viewModel.resetEsdeMediaPath()
         else -> Unit
     }
 }
@@ -380,8 +399,9 @@ fun StorageSection(uiState: SettingsUiState, viewModel: SettingsViewModel) {
     val steamVisible = storageSteamVisible(uiState)
     val mediaVisible = storageMediaVisible(uiState)
     val remoteInstallsLocked = storageRemoteInstallsLocked(uiState)
-    val layoutState = remember(steamVisible, mediaVisible, remoteInstallsLocked) {
-        StorageLayoutState(steamVisible, mediaVisible, remoteInstallsLocked)
+    val esdeCoversEnabled = uiState.esdeCovers.enabled
+    val layoutState = remember(steamVisible, mediaVisible, remoteInstallsLocked, esdeCoversEnabled) {
+        StorageLayoutState(steamVisible, mediaVisible, remoteInstallsLocked, esdeCoversEnabled)
     }
     val visibleItems = remember(layoutState) { storageLayout.visibleItems(layoutState) }
     val sections = remember(layoutState, context) { storageLayout.buildSections(layoutState, context) }
@@ -744,6 +764,39 @@ fun StorageSection(uiState: SettingsUiState, viewModel: SettingsViewModel) {
                 onToggle = { viewModel.togglePlatformFoldersFromServer() }
             )
 
+            is StorageItem.EsdeCovers -> SwitchPreference(
+                title = stringResource(item.labelRes),
+                subtitle = stringResource(R.string.settings_storage_esde_covers_subtitle),
+                isEnabled = uiState.esdeCovers.enabled,
+                isFocused = isFocused(item),
+                onToggle = { viewModel.toggleEsdeCovers() }
+            )
+
+            is StorageItem.EsdeMediaPath -> ActionPreference(
+                icon = Icons.Default.Image,
+                title = stringResource(item.labelRes),
+                subtitle = uiState.esdeCovers.effectiveMediaPath?.let { formatStoragePath(it) }
+                    ?: stringResource(R.string.settings_storage_esde_media_path_unset),
+                isFocused = isFocused(item),
+                onClick = { viewModel.openEsdeMediaPicker() },
+                showResetButton = item.isResettableFolder(uiState),
+                onReset = { resetStorageFolder(item, viewModel) }
+            )
+
+            is StorageItem.EsdeBackfill -> {
+                val backfill = uiState.esdeCovers.backfill
+                val running = backfill is EsdeBackfillStatus.Running
+                ActionPreference(
+                    icon = Icons.Default.Refresh,
+                    title = stringResource(item.labelRes),
+                    subtitle = esdeBackfillSubtitle(backfill),
+                    isFocused = isFocused(item),
+                    isEnabled = !running,
+                    spinIcon = running,
+                    onClick = { viewModel.writeEsdeCoversForInstalled() }
+                )
+            }
+
             is StorageItem.ResetLibrary -> {
                 val isPurging = storage.isPurgingAll
                 ActionPreference(
@@ -774,6 +827,28 @@ fun StorageSection(uiState: SettingsUiState, viewModel: SettingsViewModel) {
             )
         }
     }
+}
+
+@Composable
+private fun esdeBackfillSubtitle(status: EsdeBackfillStatus): String = when (status) {
+    EsdeBackfillStatus.Idle -> stringResource(R.string.settings_storage_esde_backfill_subtitle)
+    is EsdeBackfillStatus.Running -> if (status.total == 0) {
+        stringResource(R.string.settings_storage_esde_backfill_preparing)
+    } else {
+        stringResource(R.string.settings_storage_esde_backfill_running, status.done, status.total)
+    }
+    is EsdeBackfillStatus.Done -> stringResource(
+        R.string.settings_storage_esde_backfill_done,
+        status.written,
+        status.keptExisting,
+        status.skipped
+    )
+    EsdeBackfillStatus.NothingInstalled -> stringResource(R.string.settings_storage_esde_backfill_empty)
+    is EsdeBackfillStatus.Unwritable -> stringResource(
+        R.string.settings_storage_esde_backfill_unwritable,
+        formatStoragePath(status.dir)
+    )
+    EsdeBackfillStatus.NoMediaDir -> stringResource(R.string.settings_storage_esde_backfill_no_media_dir)
 }
 
 internal fun formatStoragePath(rawPath: String): String {

@@ -1218,6 +1218,22 @@ enum class CachesClearTarget {
     FRAMES
 }
 
+sealed interface EsdeBackfillStatus {
+    data object Idle : EsdeBackfillStatus
+    data class Running(val done: Int, val total: Int) : EsdeBackfillStatus
+    data class Done(val written: Int, val keptExisting: Int, val skipped: Int) : EsdeBackfillStatus
+    data object NothingInstalled : EsdeBackfillStatus
+    data class Unwritable(val dir: String) : EsdeBackfillStatus
+    data object NoMediaDir : EsdeBackfillStatus
+}
+
+data class EsdeCoversState(
+    val enabled: Boolean = false,
+    val customMediaPath: String? = null,
+    val effectiveMediaPath: String? = null,
+    val backfill: EsdeBackfillStatus = EsdeBackfillStatus.Idle
+)
+
 data class StorageCachesState(
     val pendingClear: CachesClearTarget? = null,
     val busyClears: Set<CachesClearTarget> = emptySet()
@@ -2077,6 +2093,7 @@ data class SettingsUiState(
     val attribution: StorageAttributionState = StorageAttributionState(),
     val storagePlatformGames: StoragePlatformGamesState = StoragePlatformGamesState(),
     val storageCaches: StorageCachesState = StorageCachesState(),
+    val esdeCovers: EsdeCoversState = EsdeCoversState(),
     val playTime: PlayTimeState = PlayTimeState(),
     val platformLibretro: PlatformLibretroState = PlatformLibretroState(),
     val syncSettings: SyncSettingsState = SyncSettingsState(),

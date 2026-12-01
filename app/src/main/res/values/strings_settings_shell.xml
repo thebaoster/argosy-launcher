@@ -226,6 +226,8 @@
     <string name="settings_shell_filebrowser_custom_frame_title">Select Frame Image</string>
     <string name="settings_shell_filebrowser_add_music_title">Add Music</string>
     <string name="settings_shell_filebrowser_music_location_title">Music Location</string>
+    <!-- File browser title. ES-DE is a frontend app name; downloaded_media is a literal folder name. -->
+    <string name="settings_shell_filebrowser_esde_media_title">ES-DE downloaded_media Folder</string>
     <string name="settings_shell_filebrowser_media_location_title">Media Location</string>
     <string name="settings_shell_filebrowser_custom_sound_title">Custom Sound</string>
 

@@ -314,6 +314,15 @@ fun SettingsScreen(
         }
     }
 
+    val esdeMediaTitle = stringResource(R.string.settings_shell_filebrowser_esde_media_title)
+    LaunchedEffect(Unit) {
+        viewModel.openEsdeMediaPickerEvent.collect {
+            fileBrowserTitle = esdeMediaTitle
+            fileBrowserCallback = { path -> viewModel.setEsdeMediaPath(path) }
+            showFileBrowser = true
+        }
+    }
+
     LaunchedEffect(Unit) {
         viewModel.openSettingsBackupPickerEvent.collect {
             showSettingsBackupBrowser = true
