@@ -169,6 +169,14 @@ class StorageSettingsDelegate @Inject constructor(
         }
     }
 
+    fun toggleSwitchAddons(scope: CoroutineScope) {
+        scope.launch {
+            val next = !_state.value.switchAddonsEnabled
+            preferencesRepository.setSwitchAddonsEnabled(next)
+            _state.update { it.copy(switchAddonsEnabled = next) }
+        }
+    }
+
     fun togglePlatformFoldersFromServer(scope: CoroutineScope) =
         requestPlatformFolderNames(scope, !_state.value.platformFoldersFromServer)
 

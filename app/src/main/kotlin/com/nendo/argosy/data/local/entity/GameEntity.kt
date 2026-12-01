@@ -163,7 +163,9 @@ data class GameEntity(
     @ColumnInfo(defaultValue = "1")
     val isGroupVisible: Boolean = true,
     @ColumnInfo(defaultValue = "0")
-    val changeSeq: Long = 0
+    val changeSeq: Long = 0,
+    @ColumnInfo(defaultValue = "0")
+    val isSwitchAddon: Boolean = false
 ) {
     val effectiveRaId: Long? get() = if (raIdVerified) verifiedRaId else (verifiedRaId ?: raId)
 
@@ -295,7 +297,15 @@ data class GameSiblingRow(
     val rommFileName: String?,
     val regions: String?,
     val localPath: String?,
-    val isGroupVisible: Boolean
+    val isGroupVisible: Boolean,
+    val isSwitchAddon: Boolean = false
+)
+
+data class SwitchTitleRow(
+    val id: Long,
+    val platformId: Long,
+    val rommFileName: String,
+    val isSwitchAddon: Boolean
 )
 
 data class GameGroupMemberRow(

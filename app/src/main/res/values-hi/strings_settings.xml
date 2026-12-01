@@ -2934,16 +2934,18 @@
     <string name="settings_search_crumb_builtin_saves">सेव</string>
     <string name="settings_search_label_home_layout_selector">लेआउट</string>
     <string name="settings_search_label_platform_emulator">एमुलेटर</string>
-    <string name="settings_storage_esde_covers_title">ES-DE के लिए कवर लिखें</string>
-    <string name="settings_storage_esde_covers_subtitle">डाउनलोड किए गए गेम का कवर ES-DE के मीडिया फ़ोल्डर में कॉपी करें ताकि ES-DE उसे दिखाए। पहले से मौजूद कवर कभी नहीं बदले जाते।</string>
+    <string name="settings_storage_esde_covers_title">ES-DE के लिए गेम सेट करें</string>
+    <string name="settings_storage_esde_covers_subtitle">डाउनलोड किए गए गेम का कवर, स्क्रीनशॉट और विवरण ES-DE के फ़ोल्डरों में लिखें ताकि ES-DE उसे सही दिखाए। जो पहले से मौजूद है, वह रखा जाता है।</string>
     <string name="settings_storage_esde_media_path_title">ES-DE मीडिया फ़ोल्डर</string>
     <string name="settings_storage_esde_media_path_unset">सेट नहीं - ES-DE का downloaded_media फ़ोल्डर चुनें</string>
-    <string name="settings_storage_esde_backfill_title">सभी इंस्टॉल किए गए गेम के लिए कवर लिखें</string>
-    <string name="settings_storage_esde_backfill_subtitle">इसे चालू करने से पहले इंस्टॉल किए गए गेम के लिए ES-DE कवर भरें</string>
+    <string name="settings_storage_esde_backfill_title">सभी इंस्टॉल किए गए गेम ES-DE के लिए सेट करें</string>
+    <string name="settings_storage_esde_backfill_subtitle">इसे चालू करने से पहले इंस्टॉल किए गए गेम के लिए ES-DE कवर, स्क्रीनशॉट और विवरण जोड़ें</string>
     <string name="settings_storage_esde_backfill_preparing">इंस्टॉल किए गए गेम खोजे जा रहे हैं...</string>
-    <string name="settings_storage_esde_backfill_running">कवर लिखे जा रहे हैं: %2$d में से %1$d</string>
+    <string name="settings_storage_esde_backfill_running">गेम सेट किए जा रहे हैं: %2$d में से %1$d</string>
     <string name="settings_storage_esde_backfill_done">लिखे गए: %1$d, मौजूदा रखे गए: %2$d, छोड़े गए: %3$d</string>
-    <string name="settings_storage_esde_backfill_empty">कवर लिखने के लिए कोई इंस्टॉल किया गया गेम नहीं</string>
+    <string name="settings_storage_esde_backfill_empty">सेट करने के लिए कोई इंस्टॉल किया गया गेम नहीं</string>
     <string name="settings_storage_esde_backfill_unwritable">%1$s में नहीं लिख सकते</string>
     <string name="settings_storage_esde_backfill_no_media_dir">पहले ES-DE मीडिया फ़ोल्डर चुनें</string>
+    <string name="settings_storage_switch_addons_title">Switch अपडेट और DLC लाएं</string>
+    <string name="settings_storage_switch_addons_subtitle">जब RomM से कोई Switch गेम डाउनलोड हो, तो उसका नवीनतम अपडेट और सभी DLC भी डाउनलोड करें, और उन्हें अलग गेम के बजाय उसी गेम के अंतर्गत दिखाएं।</string>
 </resources>

@@ -3008,16 +3008,18 @@
     <string name="settings_search_crumb_builtin_saves">Sauvegardes</string>
     <string name="settings_search_label_home_layout_selector">Disposition</string>
     <string name="settings_search_label_platform_emulator">Émulateur</string>
-    <string name="settings_storage_esde_covers_title">Écrire les jaquettes pour ES-DE</string>
-    <string name="settings_storage_esde_covers_subtitle">Copie la jaquette d\'un jeu téléchargé dans le dossier de médias d\'ES-DE pour qu\'ES-DE l\'affiche. Les jaquettes déjà présentes ne sont jamais remplacées.</string>
+    <string name="settings_storage_esde_covers_title">Préparer les jeux pour ES-DE</string>
+    <string name="settings_storage_esde_covers_subtitle">Écrit la jaquette, la capture d\'écran et les informations d\'un jeu téléchargé dans les dossiers d\'ES-DE pour qu\'ES-DE l\'affiche correctement. Ce qui existe déjà est conservé.</string>
     <string name="settings_storage_esde_media_path_title">Dossier de médias ES-DE</string>
     <string name="settings_storage_esde_media_path_unset">Non défini - choisissez le dossier downloaded_media d\'ES-DE</string>
-    <string name="settings_storage_esde_backfill_title">Écrire les jaquettes de tous les jeux installés</string>
-    <string name="settings_storage_esde_backfill_subtitle">Ajoute les jaquettes ES-DE des jeux installés avant l\'activation de cette option</string>
+    <string name="settings_storage_esde_backfill_title">Préparer tous les jeux installés pour ES-DE</string>
+    <string name="settings_storage_esde_backfill_subtitle">Ajoute jaquettes, captures et informations ES-DE des jeux installés avant l\'activation de cette option</string>
     <string name="settings_storage_esde_backfill_preparing">Recherche des jeux installés...</string>
-    <string name="settings_storage_esde_backfill_running">Écriture des jaquettes : %1$d sur %2$d</string>
+    <string name="settings_storage_esde_backfill_running">Préparation des jeux : %1$d sur %2$d</string>
     <string name="settings_storage_esde_backfill_done">Écrites : %1$d, existantes conservées : %2$d, ignorées : %3$d</string>
-    <string name="settings_storage_esde_backfill_empty">Aucun jeu installé pour lequel écrire des jaquettes</string>
+    <string name="settings_storage_esde_backfill_empty">Aucun jeu installé à préparer</string>
     <string name="settings_storage_esde_backfill_unwritable">Impossible d\'écrire dans %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Choisissez d\'abord le dossier de médias ES-DE</string>
+    <string name="settings_storage_switch_addons_title">Récupérer les mises à jour et DLC Switch</string>
+    <string name="settings_storage_switch_addons_subtitle">Quand un jeu Switch est téléchargé depuis RomM, télécharger aussi sa dernière mise à jour et tous ses DLC, et les afficher sous le jeu plutôt que comme des jeux séparés.</string>
 </resources>

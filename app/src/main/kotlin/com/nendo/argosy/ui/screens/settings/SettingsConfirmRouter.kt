@@ -666,6 +666,10 @@ private fun routeStorageConfirm(vm: SettingsViewModel, state: SettingsUiState): 
         StorageItem.EsdeBackfill -> if (state.esdeCovers.backfill !is EsdeBackfillStatus.Running) {
             vm.writeEsdeCoversForInstalled()
         }
+        StorageItem.SwitchAddons -> {
+            vm.toggleSwitchAddons()
+            return InputResult.handled(SoundType.TOGGLE)
+        }
         StorageItem.ResetLibrary -> vm.requestPurgeAll()
         StorageItem.HardReset -> {
             if (!state.storage.isHardResetting && !state.storage.isPurgingAll) vm.requestHardReset()

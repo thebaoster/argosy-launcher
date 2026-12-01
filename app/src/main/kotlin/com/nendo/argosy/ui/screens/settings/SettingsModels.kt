@@ -1105,6 +1105,7 @@ data class StorageState(
     val stageDownloadsInternally: Boolean = true,
     val folderNameFromRom: Boolean = false,
     val platformFoldersFromServer: Boolean = false,
+    val switchAddonsEnabled: Boolean = true,
     val showFolderNameSwitchConfirm: FolderNameSwitchInfo? = null,
     val availableSpace: Long = 0,
     val hasAllFilesAccess: Boolean = false,

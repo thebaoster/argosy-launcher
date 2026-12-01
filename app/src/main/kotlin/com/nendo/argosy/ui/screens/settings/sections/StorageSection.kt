@@ -179,6 +179,7 @@ internal sealed class StorageItem(
         R.string.settings_storage_esde_backfill_title,
         { it.esdeCoversEnabled }
     )
+    data object SwitchAddons : Row("switchAddons", "downloads", R.string.settings_storage_switch_addons_title)
 
     data object ResetLibrary : Row("resetLibrary", "danger", R.string.settings_storage_reset_library_title)
     data object HardReset : Row("hardReset", "danger", R.string.settings_storage_hard_reset_title)
@@ -203,6 +204,7 @@ internal sealed class StorageItem(
                 Threshold, InternalStaging,
                 FolderNameFromRom, PlatformFoldersFromServer,
                 EsdeCovers, EsdeMediaPath, EsdeBackfill,
+                SwitchAddons,
                 DangerSpacer, DangerHeader, ResetLibrary, HardReset
             )
     }
@@ -796,6 +798,14 @@ fun StorageSection(uiState: SettingsUiState, viewModel: SettingsViewModel) {
                     onClick = { viewModel.writeEsdeCoversForInstalled() }
                 )
             }
+
+            is StorageItem.SwitchAddons -> SwitchPreference(
+                title = stringResource(item.labelRes),
+                subtitle = stringResource(R.string.settings_storage_switch_addons_subtitle),
+                isEnabled = storage.switchAddonsEnabled,
+                isFocused = isFocused(item),
+                onToggle = { viewModel.toggleSwitchAddons() }
+            )
 
             is StorageItem.ResetLibrary -> {
                 val isPurging = storage.isPurgingAll

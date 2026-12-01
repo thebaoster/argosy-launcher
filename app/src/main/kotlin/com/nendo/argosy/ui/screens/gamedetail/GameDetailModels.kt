@@ -220,8 +220,13 @@ data class MoreOptionsContext(
     val platformSlug: String? = null,
     val launchDisplayCount: Int = 0,
     val offersDownload: Boolean = false,
-    val hasMusic: Boolean = false
+    val hasMusic: Boolean = false,
+    val isSwitchBase: Boolean = false
 )
+
+val GameDetailUi.isSwitchBase: Boolean
+    get() = com.nendo.argosy.data.download.ZipExtractor.isNswPlatform(platformSlug) &&
+        com.nendo.argosy.data.nsw.SwitchTitleFamily.baseIdOf(rommFileName) != null
 
 /**
  * The focusable option rows, in render order. Single source of truth: the modal renders
@@ -244,6 +249,7 @@ fun buildMoreOptions(ctx: MoreOptionsContext): List<MoreOptionAction> = buildLis
     if (ctx.hasVariants && isEmulatedGame) add(MoreOptionAction.SelectVariant)
     if (ctx.hasSiblingGroup) add(MoreOptionAction.ActiveVariant)
     if ((ctx.hasManageableFiles || ctx.hasUpdates) && ctx.isDownloaded) add(MoreOptionAction.Files)
+    if (ctx.isSwitchBase && ctx.isRommGame && ctx.isDownloaded) add(MoreOptionAction.GetSwitchAddons)
     if (canTrackProgress) add(MoreOptionAction.RefreshData)
     add(MoreOptionAction.AddToCollection)
     add(MoreOptionAction.Artwork)
@@ -270,6 +276,7 @@ sealed class MoreOptionAction {
     data object SelectVariant : MoreOptionAction()
     data object ActiveVariant : MoreOptionAction()
     data object Files : MoreOptionAction()
+    data object GetSwitchAddons : MoreOptionAction()
     data object RefreshData : MoreOptionAction()
     data object AddToCollection : MoreOptionAction()
     data object RefreshTitleId : MoreOptionAction()

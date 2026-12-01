@@ -195,6 +195,9 @@ class ArgosyApp : Application(), Configuration.Provider, ImageLoaderFactory {
     lateinit var esdeCoverDownloadObserver: com.nendo.argosy.data.frontend.EsdeCoverDownloadObserver
 
     @Inject
+    lateinit var switchAddonDownloadObserver: com.nendo.argosy.data.nsw.SwitchAddonDownloadObserver
+
+    @Inject
     lateinit var raRepository: com.nendo.argosy.data.repository.RetroAchievementsRepository
 
     @Inject
@@ -299,6 +302,7 @@ class ArgosyApp : Application(), Configuration.Provider, ImageLoaderFactory {
         siblingGroupDownloadObserver.start()
         raPatchDownloadObserver.start()
         esdeCoverDownloadObserver.start()
+        switchAddonDownloadObserver.start()
         appScope.launch {
             if (raRepository.isLoggedIn()) {
                 com.nendo.argosy.data.sync.RAPatchBackfillWorker.schedule(this@ArgosyApp)

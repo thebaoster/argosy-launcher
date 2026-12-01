@@ -154,6 +154,7 @@ class UserPreferencesRepository @Inject constructor(
             folderNameFromRom = storage.folderNameFromRom,
             platformFoldersFromServer = storage.platformFoldersFromServer,
             esdeCoversEnabled = storage.esdeCoversEnabled,
+            switchAddonsEnabled = storage.switchAddonsEnabled,
             esdeMediaPath = storage.esdeMediaPath,
             gridDensity = display.gridDensity,
             libraryLayout = display.libraryLayout,
@@ -579,6 +580,7 @@ class UserPreferencesRepository @Inject constructor(
     suspend fun setFolderNameFromRom(enabled: Boolean) = storagePrefs.setFolderNameFromRom(enabled)
     suspend fun setPlatformFoldersFromServer(enabled: Boolean) = storagePrefs.setPlatformFoldersFromServer(enabled)
     suspend fun setEsdeCoversEnabled(enabled: Boolean) = storagePrefs.setEsdeCoversEnabled(enabled)
+    suspend fun setSwitchAddonsEnabled(enabled: Boolean) = storagePrefs.setSwitchAddonsEnabled(enabled)
     suspend fun setEsdeMediaPath(path: String?) = storagePrefs.setEsdeMediaPath(path)
     suspend fun setCustomBiosPath(path: String?) = storagePrefs.setCustomBiosPath(path)
     suspend fun setWeeklyIntegrityCheckEnabled(enabled: Boolean) = storagePrefs.setWeeklyIntegrityCheckEnabled(enabled)
@@ -976,6 +978,7 @@ data class UserPreferences(
     val folderNameFromRom: Boolean = false,
     val platformFoldersFromServer: Boolean = false,
     val esdeCoversEnabled: Boolean = false,
+    val switchAddonsEnabled: Boolean = true,
     val esdeMediaPath: String? = null,
     val gridDensity: GridDensity = GridDensity.NORMAL,
     val libraryLayout: LibraryLayout = LibraryLayout.GRID,

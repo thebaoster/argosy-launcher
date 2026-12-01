@@ -2000,6 +2000,7 @@ class SettingsViewModel @Inject constructor(
     fun toggleFolderNameFromRom() = storageDelegate.toggleFolderNameFromRom(viewModelScope)
     fun togglePlatformFoldersFromServer() = storageDelegate.togglePlatformFoldersFromServer(viewModelScope)
     fun toggleEsdeCovers() = esdeCoversDelegate.toggleEnabled(viewModelScope)
+    fun toggleSwitchAddons() = storageDelegate.toggleSwitchAddons(viewModelScope)
     fun openEsdeMediaPicker() = esdeCoversDelegate.openMediaPicker(viewModelScope)
     fun setEsdeMediaPath(path: String) = esdeCoversDelegate.setMediaPath(viewModelScope, path)
     fun resetEsdeMediaPath() = esdeCoversDelegate.setMediaPath(viewModelScope, null)

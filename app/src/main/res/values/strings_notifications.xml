@@ -60,6 +60,15 @@
     <string name="notif_storage_folder_names_failed_title">Platform folders unchanged</string>
     <string name="notif_storage_folder_names_failed_subtitle">Could not move %1$s</string>
 
+    <!-- Notice after a Switch game downloads and its update and DLC were added to the download queue.
+         Switch is the console name, DLC means downloadable content; keep both untranslated. -->
+    <string name="notif_switch_addons_queued_title">Downloading Switch update and DLC</string>
+    <!-- %1$s is the game title, %2$d how many files were queued. -->
+    <string name="notif_switch_addons_queued_subtitle">%1$s - files queued: %2$d</string>
+    <!-- Notice when the server could not be asked for a Switch game's update and DLC. The game title
+         is shown below it. -->
+    <string name="notif_switch_addons_failed_title">Switch update and DLC lookup failed</string>
+
     <!-- Notice after a download when its cover could not be copied into ES-DE's media folder. ES-DE is an app name. -->
     <string name="notif_esde_covers_unwritable_title">ES-DE cover not written</string>
     <!-- %1$s is a folder path. -->

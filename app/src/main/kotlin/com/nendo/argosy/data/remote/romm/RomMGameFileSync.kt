@@ -48,6 +48,7 @@ class RomMGameFileSync @Inject constructor(
 
         val existingByFileId = gameFileDao
             .getByRommFileIds(files.map { it.id })
+            .filter { it.gameId == gameId }
             .associateBy { it.rommFileId }
         val classified = files.map { file ->
             val isNested = rootPathLength != null && file.filePath.length > rootPathLength

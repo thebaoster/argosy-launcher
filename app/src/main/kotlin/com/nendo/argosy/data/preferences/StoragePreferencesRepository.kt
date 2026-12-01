@@ -27,6 +27,7 @@ data class StoragePreferences(
     val folderNameFromRom: Boolean = false,
     val platformFoldersFromServer: Boolean = false,
     val esdeCoversEnabled: Boolean = false,
+    val switchAddonsEnabled: Boolean = true,
     val esdeMediaPath: String? = null,
     val customBiosPath: String? = null,
     val weeklyIntegrityCheckEnabled: Boolean = true,
@@ -51,6 +52,7 @@ class StoragePreferencesRepository @Inject constructor(
         val FOLDER_NAME_FROM_ROM = booleanPreferencesKey("folder_name_from_rom")
         val PLATFORM_FOLDERS_FROM_SERVER = booleanPreferencesKey("platform_folders_from_server")
         val ESDE_COVERS_ENABLED = booleanPreferencesKey("esde_covers_enabled")
+        val SWITCH_ADDONS_ENABLED = booleanPreferencesKey("switch_addons_enabled")
         val ESDE_MEDIA_PATH = stringPreferencesKey("esde_media_path")
         val CUSTOM_BIOS_PATH = stringPreferencesKey("custom_bios_path")
         val WEEKLY_INTEGRITY_CHECK = booleanPreferencesKey("weekly_integrity_check_enabled")
@@ -75,6 +77,7 @@ class StoragePreferencesRepository @Inject constructor(
             folderNameFromRom = prefs[Keys.FOLDER_NAME_FROM_ROM] ?: false,
             platformFoldersFromServer = prefs[Keys.PLATFORM_FOLDERS_FROM_SERVER] ?: false,
             esdeCoversEnabled = prefs[Keys.ESDE_COVERS_ENABLED] ?: false,
+            switchAddonsEnabled = prefs[Keys.SWITCH_ADDONS_ENABLED] ?: true,
             esdeMediaPath = prefs[Keys.ESDE_MEDIA_PATH]?.takeIf { it.isNotBlank() },
             customBiosPath = prefs[Keys.CUSTOM_BIOS_PATH],
             weeklyIntegrityCheckEnabled = prefs[Keys.WEEKLY_INTEGRITY_CHECK] ?: true,
@@ -149,6 +152,10 @@ class StoragePreferencesRepository @Inject constructor(
 
     suspend fun setEsdeCoversEnabled(enabled: Boolean) {
         dataStore.edit { it[Keys.ESDE_COVERS_ENABLED] = enabled }
+    }
+
+    suspend fun setSwitchAddonsEnabled(enabled: Boolean) {
+        dataStore.edit { it[Keys.SWITCH_ADDONS_ENABLED] = enabled }
     }
 
     suspend fun setEsdeMediaPath(path: String?) {

@@ -1029,6 +1029,13 @@ class ImageCacheManager @Inject constructor(
         }
     }
 
+    /**
+     * Caches [gameId]'s screenshot rows now, in the same files the background queue writes, and
+     * returns their cached paths in position order.
+     */
+    suspend fun cacheScreenshotsNow(gameId: Long): List<String> =
+        cacheScreenshotRows(gameId, "ss_g$gameId", maxWidth = 960, quality = 80)
+
     private suspend fun cacheScreenshotRows(gameId: Long, filePrefix: String, maxWidth: Int, quality: Int): List<String> {
         val dir = platformDir(resolveGamePlatformSlug(gameId), "screenshots")
         return gameScreenshotDao.getForGame(gameId).mapNotNull { row ->

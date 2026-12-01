@@ -21,7 +21,6 @@ import javax.inject.Inject
 import javax.inject.Singleton
 
 private const val TAG = "EsdeCoverWriter"
-private const val HEADER_BYTES = 12
 
 sealed interface EsdeCoverResult {
     data class Written(val path: String) : EsdeCoverResult
@@ -43,9 +42,10 @@ sealed interface EsdeBackfillResult {
 }
 
 /**
- * Copies a game's cover into ES-DE's media folder under the name ES-DE looks it up by, and removes
- * it again when the game is uninstalled. A file Argosy did not write is never replaced or deleted:
- * ownership is the [EsdeCoverEntity] row plus an unchanged file length.
+ * Copies a game's cover into ES-DE's media folder under the name ES-DE looks it up by, has
+ * [EsdeExtrasWriter] add its screenshot and gamelist entries, and removes all of it again when the
+ * game is uninstalled. A file Argosy did not write is never replaced or deleted: ownership is the
+ * [EsdeCoverEntity] row plus an unchanged file length.
  */
 @Singleton
 class EsdeCoverWriter @Inject constructor(
@@ -53,7 +53,8 @@ class EsdeCoverWriter @Inject constructor(
     private val esdeCoverDao: EsdeCoverDao,
     private val platformFolderResolver: PlatformFolderResolver,
     private val preferencesRepository: UserPreferencesRepository,
-    private val coverArt: EsdeCoverArt
+    private val coverArt: EsdeCoverArt,
+    private val extrasWriter: EsdeExtrasWriter
 ) {
     private val writeLock = Mutex()
 
@@ -72,7 +73,9 @@ class EsdeCoverWriter @Inject constructor(
     suspend fun writeAllInstalled(onProgress: (done: Int, total: Int) -> Unit = { _, _ -> }): EsdeBackfillResult {
         if (!preferencesRepository.userPreferences.first().esdeCoversEnabled) return EsdeBackfillResult.Disabled
         val mediaDir = mediaDir() ?: return EsdeBackfillResult.NoMediaDir
-        if (!withContext(Dispatchers.IO) { ensureDir(mediaDir) }) return EsdeBackfillResult.Unwritable(mediaDir.path)
+        if (!withContext(Dispatchers.IO) { EsdeFiles.ensureDir(mediaDir) }) {
+            return EsdeBackfillResult.Unwritable(mediaDir.path)
+        }
         pruneUninstalled()
         val games = gameDao.getGamesWithLocalPath().filter { it.source in PLACEABLE_SOURCES }
         if (games.isEmpty()) return EsdeBackfillResult.NothingInstalled
@@ -98,18 +101,28 @@ class EsdeCoverWriter @Inject constructor(
         return EsdeBackfillResult.Done(written, kept, noCover, notPlaceable)
     }
 
-    suspend fun removeForGame(gameId: Long): Boolean {
-        val record = esdeCoverDao.getForGame(gameId) ?: return false
-        return writeLock.withLock { removeRecord(record) }
+    suspend fun removeForGame(gameId: Long): Boolean = writeLock.withLock {
+        withContext(Dispatchers.IO) {
+            val cover = esdeCoverDao.getForGame(gameId)?.let { removeRecord(it) } ?: false
+            val extras = extrasWriter.removeForGame(gameId)
+            cover || extras
+        }
     }
 
     suspend fun pruneUninstalled(): Int {
         val records = esdeCoverDao.getForUninstalledGames()
-        return writeLock.withLock { records.count { removeRecord(it) } }
+        return writeLock.withLock {
+            withContext(Dispatchers.IO) { records.count { removeRecord(it) } + extrasWriter.pruneUninstalled() }
+        }
     }
 
     private suspend fun write(game: GameEntity, mediaDir: File): EsdeCoverResult = try {
-        withContext(Dispatchers.IO) { place(game, mediaDir) }
+        withContext(Dispatchers.IO) {
+            val located = locate(game) ?: return@withContext EsdeCoverResult.NotPlaceable
+            val result = place(game, mediaDir, located.entry)
+            if (result !is EsdeCoverResult.Unwritable) placeExtras(game, mediaDir, located)
+            result
+        }
     } catch (e: CancellationException) {
         throw e
     } catch (e: Exception) {
@@ -117,13 +130,26 @@ class EsdeCoverWriter @Inject constructor(
         EsdeCoverResult.Unwritable(mediaDir.path)
     }
 
-    private suspend fun place(game: GameEntity, mediaDir: File): EsdeCoverResult {
-        if (game.source !in PLACEABLE_SOURCES) return EsdeCoverResult.NotPlaceable
-        val launchPath = game.localPath?.let(::File) ?: return EsdeCoverResult.NotPlaceable
-        val entry = entryFor(game, launchPath) ?: run {
-            Logger.debug(TAG, "No ES-DE system folder for ${game.title} at ${launchPath.path}")
-            return EsdeCoverResult.NotPlaceable
+    private suspend fun placeExtras(game: GameEntity, mediaDir: File, located: Located) {
+        try {
+            extrasWriter.place(game, mediaDir, located.systemRoot, located.launchPath)
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            Logger.warn(TAG, "ES-DE extras not written | game=${game.title}: ${e.message}", e)
         }
+    }
+
+    private suspend fun locate(game: GameEntity): Located? {
+        if (game.source !in PLACEABLE_SOURCES) return null
+        val launchPath = game.localPath?.let(::File) ?: return null
+        return locate(game, launchPath) ?: run {
+            Logger.debug(TAG, "No ES-DE system folder for ${game.title} at ${launchPath.path}")
+            null
+        }
+    }
+
+    private suspend fun place(game: GameEntity, mediaDir: File, entry: EsdeEntry): EsdeCoverResult {
         val previous = esdeCoverDao.getForGame(game.id)
         val owned = previous?.takeIf(::isOwned)?.let { File(it.path) }
         val foreign = EsdeMediaLayout.existingCovers(mediaDir, entry)
@@ -138,12 +164,12 @@ class EsdeCoverWriter @Inject constructor(
             Logger.debug(TAG, "No cover to write for ${game.title}")
             return EsdeCoverResult.NoCover
         }
-        val sourceFormat = EsdeMediaLayout.formatOf(readHeader(source))
+        val sourceFormat = EsdeMediaLayout.formatOf(EsdeFiles.readHeader(source))
         val target = EsdeMediaLayout.coverFile(mediaDir, entry, sourceFormat ?: EsdeCoverFormat.PNG)
         val dir = target.parentFile ?: return EsdeCoverResult.Unwritable(mediaDir.path)
-        if (!ensureDir(dir)) return EsdeCoverResult.Unwritable(dir.path)
+        if (!EsdeFiles.ensureDir(dir)) return EsdeCoverResult.Unwritable(dir.path)
 
-        val staged = File(dir, ".${target.name}.argosy")
+        val staged = EsdeFiles.stagedFor(target)
         val staging = try {
             if (sourceFormat != null) {
                 source.copyTo(staged, overwrite = true)
@@ -161,8 +187,9 @@ class EsdeCoverWriter @Inject constructor(
             return EsdeCoverResult.NoCover
         }
         if (owned != null && owned.absolutePath != target.absolutePath) owned.delete()
-        if (!moveInto(staged, target)) {
+        if (!EsdeFiles.moveInto(staged, target)) {
             staged.delete()
+            Logger.warn(TAG, "Could not move cover into ${target.path}")
             return EsdeCoverResult.Unwritable(dir.path)
         }
         esdeCoverDao.upsert(EsdeCoverEntity(game.id, target.absolutePath, target.length(), Instant.now()))
@@ -170,15 +197,19 @@ class EsdeCoverWriter @Inject constructor(
         return EsdeCoverResult.Written(target.absolutePath)
     }
 
-    private suspend fun entryFor(game: GameEntity, launchPath: File): EsdeEntry? {
+    private suspend fun locate(game: GameEntity, launchPath: File): Located? {
         val roots = platformFolderResolver.romRootsForPlatform(game.platformId, game.platformSlug)
-        roots.firstNotNullOfOrNull { EsdeMediaLayout.entryFor(it, launchPath) }?.let { return it }
+        roots.firstNotNullOfOrNull { root ->
+            EsdeMediaLayout.entryFor(root, launchPath)?.let { Located(root, launchPath, it) }
+        }?.let { return it }
         val base = platformFolderResolver.storageBase()?.absoluteFile?.normalize() ?: return null
         val path = launchPath.absoluteFile.normalize()
         if (!path.startsWith(base) || path == base) return null
-        val system = path.relativeTo(base).invariantSeparatorsPath.substringBefore('/')
-        return EsdeMediaLayout.entryFor(File(base, system), path)
+        val systemRoot = File(base, path.relativeTo(base).invariantSeparatorsPath.substringBefore('/'))
+        return EsdeMediaLayout.entryFor(systemRoot, path)?.let { Located(systemRoot, path, it) }
     }
+
+    private data class Located(val systemRoot: File, val launchPath: File, val entry: EsdeEntry)
 
     private suspend fun removeRecord(record: EsdeCoverEntity): Boolean = withContext(Dispatchers.IO) {
         val file = File(record.path)
@@ -197,24 +228,6 @@ class EsdeCoverWriter @Inject constructor(
         val file = File(record.path)
         return file.isFile && file.length() == record.sizeBytes
     }
-
-    private fun ensureDir(dir: File): Boolean = (dir.isDirectory || dir.mkdirs()) && dir.canWrite()
-
-    private fun moveInto(staged: File, target: File): Boolean {
-        if (target.exists() && !target.delete()) return false
-        if (staged.renameTo(target)) return true
-        return try {
-            staged.copyTo(target, overwrite = true)
-            staged.delete()
-            true
-        } catch (e: IOException) {
-            Logger.warn(TAG, "Could not move cover into ${target.path}: ${e.message}")
-            false
-        }
-    }
-
-    private fun readHeader(file: File): ByteArray =
-        file.inputStream().use { input -> ByteArray(HEADER_BYTES).let { it.copyOf(input.read(it).coerceAtLeast(0)) } }
 
     private companion object {
         val PLACEABLE_SOURCES = setOf(GameSource.ROMM_SYNCED, GameSource.ROMM_REMOTE, GameSource.LOCAL_ONLY)

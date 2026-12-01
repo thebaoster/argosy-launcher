@@ -256,4 +256,7 @@
     <string name="notif_controller_battery_low_title">पैड बैटरी कम</string>
     <string name="notif_esde_covers_unwritable_title">ES-DE कवर नहीं लिखा गया</string>
     <string name="notif_esde_covers_unwritable_subtitle">%1$s में नहीं लिख सकते</string>
+    <string name="notif_switch_addons_queued_title">Switch अपडेट और DLC डाउनलोड हो रहे हैं</string>
+    <string name="notif_switch_addons_queued_subtitle">%1$s - कतार में फ़ाइलें: %2$d</string>
+    <string name="notif_switch_addons_failed_title">Switch अपडेट और DLC खोज विफल रही</string>
 </resources>

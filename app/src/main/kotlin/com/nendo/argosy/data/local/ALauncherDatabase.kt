@@ -200,9 +200,10 @@ import com.nendo.argosy.data.local.entity.SteamLicenseEntity
         com.nendo.argosy.data.local.entity.MusicListenEntity::class,
         com.nendo.argosy.data.local.entity.MusicListenArtistEntity::class,
         com.nendo.argosy.data.local.entity.MusicPlaylistOrderEntity::class,
-        com.nendo.argosy.data.local.entity.EsdeCoverEntity::class
+        com.nendo.argosy.data.local.entity.EsdeCoverEntity::class,
+        com.nendo.argosy.data.local.entity.EsdeMediaEntity::class
     ],
-    version = 237,
+    version = 239,
     exportSchema = true
 )
 @TypeConverters(Converters::class)
@@ -278,6 +279,7 @@ abstract class ALauncherDatabase : RoomDatabase() {
     abstract fun raPatchCacheDao(): com.nendo.argosy.data.local.dao.RAPatchCacheDao
     abstract fun playRecordDeletionDao(): com.nendo.argosy.data.local.dao.PlayRecordDeletionDao
     abstract fun esdeCoverDao(): com.nendo.argosy.data.local.dao.EsdeCoverDao
+    abstract fun esdeMediaDao(): com.nendo.argosy.data.local.dao.EsdeMediaDao
     abstract fun musicDownloadDao(): com.nendo.argosy.data.local.dao.MusicDownloadDao
     abstract fun rommMusicIndexDao(): com.nendo.argosy.data.local.dao.RommMusicIndexDao
     abstract fun musicListenDao(): com.nendo.argosy.data.local.dao.MusicListenDao

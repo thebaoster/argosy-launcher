@@ -3083,16 +3083,18 @@
     <string name="settings_search_crumb_builtin_saves">Сохранения</string>
     <string name="settings_search_label_home_layout_selector">Раскладка</string>
     <string name="settings_search_label_platform_emulator">Эмулятор</string>
-    <string name="settings_storage_esde_covers_title">Записывать обложки для ES-DE</string>
-    <string name="settings_storage_esde_covers_subtitle">Копирует обложку загруженной игры в папку медиа ES-DE, чтобы ES-DE её показывал. Уже имеющиеся обложки никогда не заменяются.</string>
+    <string name="settings_storage_esde_covers_title">Готовить игры для ES-DE</string>
+    <string name="settings_storage_esde_covers_subtitle">Записывает обложку, скриншот и сведения загруженной игры в папки ES-DE, чтобы ES-DE правильно её показывал. Уже имеющееся сохраняется.</string>
     <string name="settings_storage_esde_media_path_title">Папка медиа ES-DE</string>
     <string name="settings_storage_esde_media_path_unset">Не задана - выберите папку downloaded_media ES-DE</string>
-    <string name="settings_storage_esde_backfill_title">Записать обложки для всех установленных игр</string>
-    <string name="settings_storage_esde_backfill_subtitle">Добавить обложки ES-DE для игр, установленных до включения этой функции</string>
+    <string name="settings_storage_esde_backfill_title">Подготовить все установленные игры для ES-DE</string>
+    <string name="settings_storage_esde_backfill_subtitle">Добавить обложки, скриншоты и сведения ES-DE для игр, установленных до включения этой функции</string>
     <string name="settings_storage_esde_backfill_preparing">Поиск установленных игр...</string>
-    <string name="settings_storage_esde_backfill_running">Запись обложек: %1$d из %2$d</string>
+    <string name="settings_storage_esde_backfill_running">Подготовка игр: %1$d из %2$d</string>
     <string name="settings_storage_esde_backfill_done">Записано: %1$d, сохранено имеющихся: %2$d, пропущено: %3$d</string>
-    <string name="settings_storage_esde_backfill_empty">Нет установленных игр, для которых можно записать обложки</string>
+    <string name="settings_storage_esde_backfill_empty">Нет установленных игр для подготовки</string>
     <string name="settings_storage_esde_backfill_unwritable">Не удаётся записать в %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Сначала выберите папку медиа ES-DE</string>
+    <string name="settings_storage_switch_addons_title">Загружать обновления и DLC для Switch</string>
+    <string name="settings_storage_switch_addons_subtitle">При загрузке игры Switch из RomM также загружать её последнее обновление и все DLC и показывать их в составе игры, а не как отдельные игры.</string>
 </resources>

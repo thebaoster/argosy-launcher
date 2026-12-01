@@ -235,4 +235,7 @@
     <string name="notif_controller_battery_low_title">Batterie faible</string>
     <string name="notif_esde_covers_unwritable_title">Jaquette ES-DE non écrite</string>
     <string name="notif_esde_covers_unwritable_subtitle">Impossible d\'écrire dans %1$s</string>
+    <string name="notif_switch_addons_queued_title">Téléchargement de la mise à jour et des DLC Switch</string>
+    <string name="notif_switch_addons_queued_subtitle">%1$s - fichiers en file d\'attente : %2$d</string>
+    <string name="notif_switch_addons_failed_title">Échec de la recherche de mise à jour et DLC Switch</string>
 </resources>

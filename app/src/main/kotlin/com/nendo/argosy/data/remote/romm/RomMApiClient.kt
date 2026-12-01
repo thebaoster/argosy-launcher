@@ -242,6 +242,23 @@ class RomMApiClient @Inject constructor(
         }
     }
 
+    suspend fun getRomPage(params: Map<String, String>): RomMResult<RomMRomPage> {
+        val currentApi = api ?: return RomMResult.Error("Not connected")
+        return try {
+            val response = currentApi.getRoms(params)
+            val body = response.body()
+            if (response.isSuccessful && body != null) {
+                RomMResult.Success(body)
+            } else {
+                RomMResult.Error("Failed to fetch ROMs", response.code())
+            }
+        } catch (e: kotlinx.coroutines.CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            RomMResult.Error(e.message ?: "Failed to fetch ROMs")
+        }
+    }
+
     fun newDownloadCall(
         romId: Long,
         fileName: String,

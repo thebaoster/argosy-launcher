@@ -31,6 +31,15 @@ class StorageBiosSearchLayoutTest {
     }
 
     @Test
+    fun `the switch add-on row follows the es-de rows whether or not covers are on`() {
+        val off = storageLayout.focusableItems(storageState(locked = false))
+        val on = storageLayout.focusableItems(storageState(locked = false, esdeCovers = true))
+
+        assertEquals(off.indexOf(StorageItem.EsdeCovers) + 1, off.indexOf(StorageItem.SwitchAddons))
+        assertEquals(on.indexOf(StorageItem.EsdeBackfill) + 1, on.indexOf(StorageItem.SwitchAddons))
+    }
+
+    @Test
     fun `a locked remote installs row is shown without taking focus`() {
         val state = storageState(locked = true)
 

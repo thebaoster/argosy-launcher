@@ -628,4 +628,9 @@
     <string name="gamedetail_footer_play_resume_game">Reanudar</string>
     <string name="gamedetail_footer_play_closing_game">Guardando</string>
     <string name="gamedetail_footer_close_game">Cerrar juego</string>
+    <string name="gamedetail_more_options_switch_addons">Obtener actualizaciones y DLC</string>
+    <string name="gamedetail_notice_switch_addons_queued">Archivos de actualización y DLC en cola: %1$d</string>
+    <string name="gamedetail_notice_switch_addons_up_to_date">La actualización y el DLC ya están descargados</string>
+    <string name="gamedetail_notice_switch_addons_none">RomM no tiene actualizaciones ni DLC para este juego</string>
+    <string name="gamedetail_notice_switch_addons_failed">No se pudo buscar la actualización y el DLC en RomM</string>
 </resources>

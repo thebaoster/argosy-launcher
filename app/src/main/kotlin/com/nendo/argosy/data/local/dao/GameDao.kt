@@ -11,6 +11,7 @@ import com.nendo.argosy.data.local.entity.GameEntity
 import com.nendo.argosy.data.local.entity.GameGroupMemberRow
 import com.nendo.argosy.data.local.entity.GameListItem
 import com.nendo.argosy.data.local.entity.GameSiblingRow
+import com.nendo.argosy.data.local.entity.SwitchTitleRow
 import com.nendo.argosy.data.model.FileOrigin
 import com.nendo.argosy.data.model.GameSource
 import kotlinx.coroutines.flow.Flow
@@ -938,7 +939,7 @@ interface GameDao {
     @Query(
         """
         SELECT id, siblingGroupKey, isHackVariant, isTranslationVariant,
-               rommFileName, regions, localPath, isGroupVisible
+               rommFileName, regions, localPath, isGroupVisible, isSwitchAddon
         FROM games WHERE siblingGroupKey IS NOT NULL
         """
     )
@@ -947,7 +948,7 @@ interface GameDao {
     @Query(
         """
         SELECT id, siblingGroupKey, isHackVariant, isTranslationVariant,
-               rommFileName, regions, localPath, isGroupVisible
+               rommFileName, regions, localPath, isGroupVisible, isSwitchAddon
         FROM games WHERE siblingGroupKey IN (:groupKeys)
         """
     )
@@ -962,6 +963,7 @@ interface GameDao {
                isGroupVisible
         FROM games
         WHERE siblingGroupKey = :groupKey AND platformId = :platformId
+        AND isSwitchAddon = 0
         AND NOT EXISTS (SELECT 1 FROM user_roms_hidden h WHERE h.gameId = games.id AND (h.ownerUserId IS NULL OR h.ownerUserId IS :ownerUserId))
         ORDER BY id
         """
@@ -974,8 +976,29 @@ interface GameDao {
     @Query("UPDATE games SET isGroupVisible = :visible WHERE id IN (:gameIds)")
     suspend fun setGroupVisible(gameIds: List<Long>, visible: Boolean)
 
-    @Query("UPDATE games SET isGroupVisible = 1 WHERE siblingGroupKey IS NULL AND isGroupVisible = 0")
+    @Query(
+        "UPDATE games SET isGroupVisible = 1 " +
+            "WHERE siblingGroupKey IS NULL AND isGroupVisible = 0 AND isSwitchAddon = 0"
+    )
     suspend fun showUngroupedRows(): Int
+
+    @Query("UPDATE games SET isGroupVisible = 0 WHERE isSwitchAddon = 1 AND isGroupVisible = 1")
+    suspend fun hideSwitchAddons(): Int
+
+    @Query("SELECT DISTINCT platformSlug FROM games")
+    suspend fun getDistinctPlatformSlugs(): List<String>
+
+    @Query(
+        "SELECT id, platformId, rommFileName, isSwitchAddon FROM games " +
+            "WHERE platformSlug IN (:platformSlugs) AND rommFileName IS NOT NULL"
+    )
+    suspend fun getSwitchTitleRows(platformSlugs: List<String>): List<SwitchTitleRow>
+
+    @Query("UPDATE games SET isSwitchAddon = :isAddon WHERE id IN (:gameIds)")
+    suspend fun setSwitchAddon(gameIds: List<Long>, isAddon: Boolean)
+
+    @Query("UPDATE games SET isSwitchAddon = 0 WHERE isSwitchAddon = 1")
+    suspend fun clearSwitchAddons(): Int
 
     @Query("""
         SELECT DISTINCT regions FROM games

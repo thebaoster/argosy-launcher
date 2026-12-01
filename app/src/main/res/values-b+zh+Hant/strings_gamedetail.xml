@@ -549,4 +549,9 @@
     <string name="gamedetail_footer_play_resume_game">繼續遊戲</string>
     <string name="gamedetail_footer_play_closing_game">正在儲存</string>
     <string name="gamedetail_footer_close_game">關閉遊戲</string>
+    <string name="gamedetail_more_options_switch_addons">取得更新與 DLC</string>
+    <string name="gamedetail_notice_switch_addons_queued">已排入的更新與 DLC 檔案：%1$d</string>
+    <string name="gamedetail_notice_switch_addons_up_to_date">更新與 DLC 已下載</string>
+    <string name="gamedetail_notice_switch_addons_none">RomM 上沒有此遊戲的更新或 DLC</string>
+    <string name="gamedetail_notice_switch_addons_failed">無法在 RomM 上查詢更新與 DLC</string>
 </resources>
