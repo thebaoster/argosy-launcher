@@ -2943,4 +2943,16 @@
     <string name="settings_search_crumb_builtin_saves">Spielstände</string>
     <string name="settings_search_label_home_layout_selector">Layout</string>
     <string name="settings_search_label_platform_emulator">Emulator</string>
+    <string name="settings_storage_esde_covers_title">Cover für ES-DE schreiben</string>
+    <string name="settings_storage_esde_covers_subtitle">Kopiert das Cover eines heruntergeladenen Spiels in den Medienordner von ES-DE, damit ES-DE es anzeigt. Vorhandene Cover werden nie ersetzt.</string>
+    <string name="settings_storage_esde_media_path_title">ES-DE-Medienordner</string>
+    <string name="settings_storage_esde_media_path_unset">Nicht festgelegt - wähle den downloaded_media-Ordner von ES-DE</string>
+    <string name="settings_storage_esde_backfill_title">Cover für alle installierten Spiele schreiben</string>
+    <string name="settings_storage_esde_backfill_subtitle">ES-DE-Cover für Spiele ergänzen, die vor dem Aktivieren installiert wurden</string>
+    <string name="settings_storage_esde_backfill_preparing">Installierte Spiele werden gesucht...</string>
+    <string name="settings_storage_esde_backfill_running">Cover werden geschrieben: %1$d von %2$d</string>
+    <string name="settings_storage_esde_backfill_done">Geschrieben: %1$d, vorhandene behalten: %2$d, übersprungen: %3$d</string>
+    <string name="settings_storage_esde_backfill_empty">Keine installierten Spiele, für die Cover geschrieben werden können</string>
+    <string name="settings_storage_esde_backfill_unwritable">Kann nicht in %1$s schreiben</string>
+    <string name="settings_storage_esde_backfill_no_media_dir">Wähle zuerst den ES-DE-Medienordner</string>
 </resources>

@@ -250,6 +250,7 @@ object SettingsBackupKeys {
         SettingsBackupKey("stage_downloads_internally", SettingsBackupType.BOOLEAN),
         SettingsBackupKey("folder_name_from_rom", SettingsBackupType.BOOLEAN),
         SettingsBackupKey("platform_folders_from_server", SettingsBackupType.BOOLEAN),
+        SettingsBackupKey("esde_covers_enabled", SettingsBackupType.BOOLEAN),
         SettingsBackupKey("download_category_defaults", SettingsBackupType.STRING),
         SettingsBackupKey("download_category_platform_overrides", SettingsBackupType.STRING),
         SettingsBackupKey("save_cache_limit", SettingsBackupType.INT)

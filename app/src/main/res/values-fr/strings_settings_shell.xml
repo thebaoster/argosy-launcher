@@ -578,4 +578,5 @@
     <string name="settings_shell_footer_play_time_open">Ouvrir</string>
     <string name="settings_shell_footer_play_time_sort">Trier</string>
     <string name="settings_shell_footer_play_time_delete">Supprimer l\'historique</string>
+    <string name="settings_shell_filebrowser_esde_media_title">Dossier downloaded_media d\'ES-DE</string>
 </resources>

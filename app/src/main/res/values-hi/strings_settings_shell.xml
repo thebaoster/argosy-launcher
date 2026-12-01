@@ -555,4 +555,5 @@
     <string name="settings_shell_footer_play_time_open">खोलें</string>
     <string name="settings_shell_footer_play_time_sort">क्रम</string>
     <string name="settings_shell_footer_play_time_delete">रिकॉर्ड हटाएँ</string>
+    <string name="settings_shell_filebrowser_esde_media_title">ES-DE downloaded_media फ़ोल्डर</string>
 </resources>

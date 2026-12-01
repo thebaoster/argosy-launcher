@@ -3008,4 +3008,16 @@
     <string name="settings_search_crumb_builtin_saves">Sauvegardes</string>
     <string name="settings_search_label_home_layout_selector">Disposition</string>
     <string name="settings_search_label_platform_emulator">Émulateur</string>
+    <string name="settings_storage_esde_covers_title">Écrire les jaquettes pour ES-DE</string>
+    <string name="settings_storage_esde_covers_subtitle">Copie la jaquette d\'un jeu téléchargé dans le dossier de médias d\'ES-DE pour qu\'ES-DE l\'affiche. Les jaquettes déjà présentes ne sont jamais remplacées.</string>
+    <string name="settings_storage_esde_media_path_title">Dossier de médias ES-DE</string>
+    <string name="settings_storage_esde_media_path_unset">Non défini - choisissez le dossier downloaded_media d\'ES-DE</string>
+    <string name="settings_storage_esde_backfill_title">Écrire les jaquettes de tous les jeux installés</string>
+    <string name="settings_storage_esde_backfill_subtitle">Ajoute les jaquettes ES-DE des jeux installés avant l\'activation de cette option</string>
+    <string name="settings_storage_esde_backfill_preparing">Recherche des jeux installés...</string>
+    <string name="settings_storage_esde_backfill_running">Écriture des jaquettes : %1$d sur %2$d</string>
+    <string name="settings_storage_esde_backfill_done">Écrites : %1$d, existantes conservées : %2$d, ignorées : %3$d</string>
+    <string name="settings_storage_esde_backfill_empty">Aucun jeu installé pour lequel écrire des jaquettes</string>
+    <string name="settings_storage_esde_backfill_unwritable">Impossible d\'écrire dans %1$s</string>
+    <string name="settings_storage_esde_backfill_no_media_dir">Choisissez d\'abord le dossier de médias ES-DE</string>
 </resources>

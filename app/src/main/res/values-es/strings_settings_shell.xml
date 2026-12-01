@@ -578,4 +578,5 @@
     <string name="settings_shell_footer_play_time_open">Abrir</string>
     <string name="settings_shell_footer_play_time_sort">Ordenar</string>
     <string name="settings_shell_footer_play_time_delete">Eliminar registros</string>
+    <string name="settings_shell_filebrowser_esde_media_title">Carpeta downloaded_media de ES-DE</string>
 </resources>

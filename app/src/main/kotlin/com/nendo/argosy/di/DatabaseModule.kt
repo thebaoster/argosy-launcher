@@ -147,6 +147,10 @@ object DatabaseModule {
         database.playRecordDeletionDao()
 
     @Provides
+    fun provideEsdeCoverDao(database: ALauncherDatabase): com.nendo.argosy.data.local.dao.EsdeCoverDao =
+        database.esdeCoverDao()
+
+    @Provides
     fun provideSaveCacheDao(database: ALauncherDatabase): SaveCacheDao =
         database.saveCacheDao()
 

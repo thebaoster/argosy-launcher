@@ -162,7 +162,8 @@ data class DownloadCompletionEvent(
     val gameId: Long,
     val rommId: Long,
     val localPath: String,
-    val isDiscDownload: Boolean = false
+    val isDiscDownload: Boolean = false,
+    val isBaseGame: Boolean = true
 )
 
 @Singleton
@@ -1489,7 +1490,9 @@ class DownloadManager internal constructor(
                 gameId = progress.gameId,
                 rommId = progress.rommId,
                 localPath = finalPath,
-                isDiscDownload = progress.isDiscDownload
+                isDiscDownload = progress.isDiscDownload,
+                isBaseGame = !progress.isGameFileDownload ||
+                    VariantCategory.fromKey(progress.fileCategory) == VariantCategory.GAME
             )
         )
 
@@ -2284,7 +2287,9 @@ class DownloadManager internal constructor(
                     gameId = gameId,
                     rommId = queueEntry.rommId,
                     localPath = finalPath,
-                    isDiscDownload = isDiscDownload
+                    isDiscDownload = isDiscDownload,
+                    isBaseGame = queueEntry.gameFileId == null ||
+                        VariantCategory.fromKey(queueEntry.fileCategory) == VariantCategory.GAME
                 )
             )
 

@@ -254,4 +254,6 @@
         <item quantity="other">%1$d डिस्कनेक्ट हुए</item>
     </plurals>
     <string name="notif_controller_battery_low_title">पैड बैटरी कम</string>
+    <string name="notif_esde_covers_unwritable_title">ES-DE कवर नहीं लिखा गया</string>
+    <string name="notif_esde_covers_unwritable_subtitle">%1$s में नहीं लिख सकते</string>
 </resources>

@@ -4572,6 +4572,16 @@ object Migration_235_236 : Migration(235, 236) {
     }
 }
 
+object Migration_236_237 : Migration(236, 237) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `esde_covers` (" +
+                "`gameId` INTEGER NOT NULL, `path` TEXT NOT NULL, `sizeBytes` INTEGER NOT NULL, " +
+                "`writtenAt` INTEGER NOT NULL, PRIMARY KEY(`gameId`))"
+        )
+    }
+}
+
 object Migration_203_204 : Migration(203, 204) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(

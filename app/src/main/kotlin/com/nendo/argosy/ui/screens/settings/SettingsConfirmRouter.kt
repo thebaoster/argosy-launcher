@@ -658,6 +658,14 @@ private fun routeStorageConfirm(vm: SettingsViewModel, state: SettingsUiState): 
             vm.togglePlatformFoldersFromServer()
             return InputResult.handled(SoundType.TOGGLE)
         }
+        StorageItem.EsdeCovers -> {
+            vm.toggleEsdeCovers()
+            return InputResult.handled(SoundType.TOGGLE)
+        }
+        StorageItem.EsdeMediaPath -> vm.openEsdeMediaPicker()
+        StorageItem.EsdeBackfill -> if (state.esdeCovers.backfill !is EsdeBackfillStatus.Running) {
+            vm.writeEsdeCoversForInstalled()
+        }
         StorageItem.ResetLibrary -> vm.requestPurgeAll()
         StorageItem.HardReset -> {
             if (!state.storage.isHardResetting && !state.storage.isPurgingAll) vm.requestHardReset()

@@ -149,6 +149,7 @@ class SettingsViewModel @Inject constructor(
     val attributionDelegate: StorageAttributionDelegate,
     val storagePlatformGamesDelegate: com.nendo.argosy.ui.screens.settings.delegates.StoragePlatformGamesDelegate,
     val storageCachesDelegate: com.nendo.argosy.ui.screens.settings.delegates.StorageCachesDelegate,
+    val esdeCoversDelegate: com.nendo.argosy.ui.screens.settings.delegates.EsdeCoverSettingsDelegate,
     val playTimeDelegate: com.nendo.argosy.ui.screens.settings.delegates.PlayTimeSettingsDelegate,
     val syncDelegate: SyncSettingsDelegate,
     val steamDelegate: SteamSettingsDelegate,
@@ -292,6 +293,7 @@ class SettingsViewModel @Inject constructor(
     val openImageCachePickerEvent: SharedFlow<Unit> = syncDelegate.openImageCachePickerEvent
     val hardResetCompletedEvent: SharedFlow<Unit> = storageDelegate.hardResetCompletedEvent
     val launchBiosFolderPicker: SharedFlow<Unit> = biosDelegate.launchFolderPicker
+    val openEsdeMediaPickerEvent: SharedFlow<Unit> = esdeCoversDelegate.openMediaPickerEvent
     val launchGpuDriverFilePicker: SharedFlow<Unit> = biosDelegate.launchGpuDriverFilePicker
 
     internal val _openFontPickerEvent = MutableSharedFlow<FontSlot>()
@@ -1997,6 +1999,11 @@ class SettingsViewModel @Inject constructor(
     fun toggleStageDownloadsInternally() = storageDelegate.toggleStageDownloadsInternally(viewModelScope)
     fun toggleFolderNameFromRom() = storageDelegate.toggleFolderNameFromRom(viewModelScope)
     fun togglePlatformFoldersFromServer() = storageDelegate.togglePlatformFoldersFromServer(viewModelScope)
+    fun toggleEsdeCovers() = esdeCoversDelegate.toggleEnabled(viewModelScope)
+    fun openEsdeMediaPicker() = esdeCoversDelegate.openMediaPicker(viewModelScope)
+    fun setEsdeMediaPath(path: String) = esdeCoversDelegate.setMediaPath(viewModelScope, path)
+    fun resetEsdeMediaPath() = esdeCoversDelegate.setMediaPath(viewModelScope, null)
+    fun writeEsdeCoversForInstalled() = esdeCoversDelegate.writeAllInstalled(viewModelScope)
     fun confirmPlatformFolderNames() = storageDelegate.confirmPlatformFolderNames(viewModelScope)
     fun cancelPlatformFolderNames() = storageDelegate.cancelPlatformFolderNames()
 
@@ -2448,6 +2455,7 @@ class SettingsViewModel @Inject constructor(
         val config = _uiState.value.emulators.platforms.getOrNull(platformIndex) ?: return
         viewModelScope.launch {
             val deleted = gameRepository.deleteLocalFilesForPlatform(platformId)
+            esdeCoversDelegate.pruneUninstalled(viewModelScope)
             if (deleted > 0) {
                 notificationManager.show(
                     title = NotificationText.Res(R.string.settings_shell_vm_files_removed_title),

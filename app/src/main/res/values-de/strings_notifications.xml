@@ -224,4 +224,6 @@
         <item quantity="other">%1$d getrennt</item>
     </plurals>
     <string name="notif_controller_battery_low_title">Pad-Akku schwach</string>
+    <string name="notif_esde_covers_unwritable_title">ES-DE-Cover nicht geschrieben</string>
+    <string name="notif_esde_covers_unwritable_subtitle">Kann nicht in %1$s schreiben</string>
 </resources>

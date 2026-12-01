@@ -3020,4 +3020,16 @@
     <string name="settings_search_crumb_builtin_saves">Partidas guardadas</string>
     <string name="settings_search_label_home_layout_selector">Diseño</string>
     <string name="settings_search_label_platform_emulator">Emulador</string>
+    <string name="settings_storage_esde_covers_title">Escribir portadas para ES-DE</string>
+    <string name="settings_storage_esde_covers_subtitle">Copia la portada de un juego descargado en la carpeta de medios de ES-DE para que ES-DE la muestre. Las portadas existentes nunca se reemplazan.</string>
+    <string name="settings_storage_esde_media_path_title">Carpeta de medios de ES-DE</string>
+    <string name="settings_storage_esde_media_path_unset">Sin definir - elige la carpeta downloaded_media de ES-DE</string>
+    <string name="settings_storage_esde_backfill_title">Escribir portadas para todos los juegos instalados</string>
+    <string name="settings_storage_esde_backfill_subtitle">Completa las portadas de ES-DE de los juegos instalados antes de activar esta opción</string>
+    <string name="settings_storage_esde_backfill_preparing">Buscando juegos instalados...</string>
+    <string name="settings_storage_esde_backfill_running">Escribiendo portadas: %1$d de %2$d</string>
+    <string name="settings_storage_esde_backfill_done">Escritas: %1$d, existentes conservadas: %2$d, omitidas: %3$d</string>
+    <string name="settings_storage_esde_backfill_empty">No hay juegos instalados para los que escribir portadas</string>
+    <string name="settings_storage_esde_backfill_unwritable">No se puede escribir en %1$s</string>
+    <string name="settings_storage_esde_backfill_no_media_dir">Primero elige la carpeta de medios de ES-DE</string>
 </resources>

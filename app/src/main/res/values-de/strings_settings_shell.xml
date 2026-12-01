@@ -562,4 +562,5 @@
     <string name="settings_shell_footer_play_time_open">Öffnen</string>
     <string name="settings_shell_footer_play_time_sort">Sortieren</string>
     <string name="settings_shell_footer_play_time_delete">Verlauf löschen</string>
+    <string name="settings_shell_filebrowser_esde_media_title">ES-DE downloaded_media-Ordner</string>
 </resources>

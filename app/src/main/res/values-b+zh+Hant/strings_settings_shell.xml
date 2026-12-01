@@ -546,4 +546,5 @@
     <string name="settings_shell_footer_play_time_open">開啟</string>
     <string name="settings_shell_footer_play_time_sort">排序</string>
     <string name="settings_shell_footer_play_time_delete">刪除紀錄</string>
+    <string name="settings_shell_filebrowser_esde_media_title">ES-DE downloaded_media 資料夾</string>
 </resources>

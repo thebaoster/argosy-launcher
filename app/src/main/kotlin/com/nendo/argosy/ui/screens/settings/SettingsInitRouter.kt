@@ -157,6 +157,10 @@ internal fun routeObserveDelegateStates(vm: SettingsViewModel) {
         vm._uiState.update { it.copy(storageCaches = storageCaches) }
     }.launchIn(vm.viewModelScope)
 
+    vm.esdeCoversDelegate.state.onEach { esdeCovers ->
+        vm._uiState.update { it.copy(esdeCovers = esdeCovers) }
+    }.launchIn(vm.viewModelScope)
+
     vm.playTimeDelegate.state.onEach { playTime ->
         vm._uiState.update { state ->
             val updated = state.copy(playTime = playTime)
@@ -871,6 +875,7 @@ internal fun routeLoadSettings(vm: SettingsViewModel) {
             screenDimmerLevel = prefs.screenDimmerLevel,
             weeklyIntegrityCheckEnabled = prefs.weeklyIntegrityCheckEnabled
         ))
+        vm.esdeCoversDelegate.hydrate(prefs)
         vm.storageDelegate.checkAllFilesAccess()
         val platformEmulatorInfoMap = mutableMapOf<Long, StorageSettingsDelegate.PlatformEmulatorInfo>()
         val builtinStateSettings = vm.libretroSettingsRepo.getBuiltinEmulatorSettings().first()

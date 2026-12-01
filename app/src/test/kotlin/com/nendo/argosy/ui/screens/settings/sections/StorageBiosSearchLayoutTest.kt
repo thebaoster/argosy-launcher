@@ -9,8 +9,26 @@ import org.junit.Test
 
 class StorageBiosSearchLayoutTest {
 
-    private fun storageState(locked: Boolean) =
-        StorageLayoutState(steamVisible = false, mediaVisible = false, remoteInstallsLocked = locked)
+    private fun storageState(locked: Boolean, esdeCovers: Boolean = false) =
+        StorageLayoutState(
+            steamVisible = false,
+            mediaVisible = false,
+            remoteInstallsLocked = locked,
+            esdeCoversEnabled = esdeCovers
+        )
+
+    @Test
+    fun `es-de folder and backfill rows appear only while es-de covers are on`() {
+        val off = storageLayout.focusableItems(storageState(locked = false))
+        val on = storageLayout.focusableItems(storageState(locked = false, esdeCovers = true))
+
+        assertTrue(off.contains(StorageItem.EsdeCovers))
+        assertFalse(off.contains(StorageItem.EsdeMediaPath))
+        assertFalse(off.contains(StorageItem.EsdeBackfill))
+        assertEquals(off.size + 2, on.size)
+        assertEquals(on.indexOf(StorageItem.EsdeCovers) + 1, on.indexOf(StorageItem.EsdeMediaPath))
+        assertEquals(on.indexOf(StorageItem.EsdeMediaPath) + 1, on.indexOf(StorageItem.EsdeBackfill))
+    }
 
     @Test
     fun `a locked remote installs row is shown without taking focus`() {

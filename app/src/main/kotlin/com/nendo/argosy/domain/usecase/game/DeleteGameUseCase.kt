@@ -2,6 +2,7 @@ package com.nendo.argosy.domain.usecase.game
 
 import com.nendo.argosy.data.download.DownloadManager
 import com.nendo.argosy.data.download.ZipExtractor
+import com.nendo.argosy.data.frontend.EsdeCoverWriter
 import com.nendo.argosy.data.local.dao.GameDao
 import com.nendo.argosy.data.local.dao.GameDiscDao
 import com.nendo.argosy.data.local.dao.GameFileDao
@@ -44,7 +45,8 @@ class DeleteGameUseCase @Inject constructor(
     private val steamRepository: SteamRepository,
     private val payloadCodec: SyncPayloadCodec,
     private val musicDirectoryManager: MusicDirectoryManager,
-    private val attributionRepository: StorageAttributionRepository
+    private val attributionRepository: StorageAttributionRepository,
+    private val esdeCoverWriter: EsdeCoverWriter
 ) {
     suspend operator fun invoke(gameId: Long): Boolean {
         val game = gameDao.getById(gameId) ?: return false
@@ -114,6 +116,7 @@ class DeleteGameUseCase @Inject constructor(
             }
         }
 
+        esdeCoverWriter.removeForGame(gameId)
         attributionRepository.markDirty(StorageCategory.GAMES)
         attributionRepository.markDirty(StorageCategory.SAVE_STATE_CACHE)
         Logger.debug(TAG, "Deleted local file and server-held saves and states for game $gameId")
