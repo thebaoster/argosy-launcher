@@ -1946,20 +1946,20 @@
     <string name="settings_storage_platform_folders_from_server_subtitle">Name each platform folder the way your RomM server does, so this library matches the server\'s layout.</string>
 
     <!-- Row title. ES-DE (EmulationStation Desktop Edition) is a frontend app name; keep it untranslated. -->
-    <string name="settings_storage_esde_covers_title">Write Covers for ES-DE</string>
-    <string name="settings_storage_esde_covers_subtitle">Copy a downloaded game\'s cover into ES-DE\'s media folder so ES-DE shows it. Covers already there are never replaced.</string>
+    <string name="settings_storage_esde_covers_title">Set Up Games for ES-DE</string>
+    <string name="settings_storage_esde_covers_subtitle">Write a downloaded game\'s cover, screenshot and details into ES-DE\'s folders so ES-DE lists it properly. Anything already there is kept.</string>
     <!-- Row title: the folder ES-DE keeps scraped images in (its downloaded_media folder). -->
     <string name="settings_storage_esde_media_path_title">ES-DE Media Folder</string>
     <string name="settings_storage_esde_media_path_unset">Not set - pick ES-DE\'s downloaded_media folder</string>
     <!-- Row title. Verb phrase: write covers for every game already on this device. -->
-    <string name="settings_storage_esde_backfill_title">Write Covers for All Installed Games</string>
-    <string name="settings_storage_esde_backfill_subtitle">Fill in ES-DE covers for games installed before this was turned on</string>
+    <string name="settings_storage_esde_backfill_title">Set Up All Installed Games for ES-DE</string>
+    <string name="settings_storage_esde_backfill_subtitle">Add ES-DE covers, screenshots and details for games installed before this was turned on</string>
     <string name="settings_storage_esde_backfill_preparing">Finding installed games...</string>
     <!-- %1$d games done so far, %2$d games in total. -->
-    <string name="settings_storage_esde_backfill_running">Writing covers: %1$d of %2$d</string>
+    <string name="settings_storage_esde_backfill_running">Setting up games: %1$d of %2$d</string>
     <!-- %1$d covers written, %2$d existing covers left untouched, %3$d games skipped (no cover or not in a platform folder). -->
     <string name="settings_storage_esde_backfill_done">Written: %1$d, kept existing: %2$d, skipped: %3$d</string>
-    <string name="settings_storage_esde_backfill_empty">No installed games to write covers for</string>
+    <string name="settings_storage_esde_backfill_empty">No installed games to set up</string>
     <!-- %1$s is a folder path. -->
     <string name="settings_storage_esde_backfill_unwritable">Cannot write to %1$s</string>
     <string name="settings_storage_esde_backfill_no_media_dir">Pick the ES-DE media folder first</string>

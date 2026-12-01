@@ -34,6 +34,7 @@ class EsdeCoverWriterTest {
     private val gameDao = mockk<GameDao>(relaxed = true)
     private val resolver = mockk<PlatformFolderResolver>(relaxed = true)
     private val coverArt = mockk<EsdeCoverArt>(relaxed = true)
+    private val extras = mockk<EsdeExtrasWriter>(relaxed = true)
     private val prefs = MutableStateFlow(UserPreferences())
 
     private lateinit var roms: File
@@ -64,7 +65,7 @@ class EsdeCoverWriterTest {
         coEvery { resolver.storageBase() } returns roms
         coEvery { coverArt.coverFileFor(any()) } returns pngCover
 
-        writer = EsdeCoverWriter(gameDao, records, resolver, preferences, coverArt)
+        writer = EsdeCoverWriter(gameDao, records, resolver, preferences, coverArt, extras)
     }
 
     private fun rom(vararg names: String): File =
@@ -277,6 +278,21 @@ class EsdeCoverWriterTest {
 
         assertFalse(File(covers(), "Gone.png").exists())
         assertNull(records.getForGame(1))
+    }
+
+    @Test
+    fun `a failing screenshot or gamelist write leaves the cover written`() = runTest {
+        coEvery { extras.place(any(), any(), any(), any()) } throws IllegalStateException("gamelist locked")
+        install(1, rom("Crash.cue"))
+
+        assertTrue(writer.writeForGame(1) is EsdeCoverResult.Written)
+    }
+
+    @Test
+    fun `uninstall also removes the extras when Argosy wrote no cover`() = runTest {
+        coEvery { extras.removeForGame(5) } returns true
+
+        assertTrue(writer.removeForGame(5))
     }
 
     private class FakeEsdeCoverDao(private val games: Map<Long, GameEntity>) : EsdeCoverDao {

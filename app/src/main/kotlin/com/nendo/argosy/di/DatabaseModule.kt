@@ -151,6 +151,10 @@ object DatabaseModule {
         database.esdeCoverDao()
 
     @Provides
+    fun provideEsdeMediaDao(database: ALauncherDatabase): com.nendo.argosy.data.local.dao.EsdeMediaDao =
+        database.esdeMediaDao()
+
+    @Provides
     fun provideSaveCacheDao(database: ALauncherDatabase): SaveCacheDao =
         database.saveCacheDao()
 

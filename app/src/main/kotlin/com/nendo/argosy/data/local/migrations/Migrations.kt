@@ -4588,6 +4588,17 @@ object Migration_237_238 : Migration(237, 238) {
     }
 }
 
+object Migration_238_239 : Migration(238, 239) {
+    override fun migrate(db: SupportSQLiteDatabase) {
+        db.execSQL(
+            "CREATE TABLE IF NOT EXISTS `esde_media` (" +
+                "`path` TEXT NOT NULL, `gameId` INTEGER NOT NULL, `kind` TEXT NOT NULL, `sizeBytes` INTEGER, " +
+                "`writtenAt` INTEGER NOT NULL, PRIMARY KEY(`path`))"
+        )
+        db.execSQL("CREATE INDEX IF NOT EXISTS `index_esde_media_gameId` ON `esde_media` (`gameId`)")
+    }
+}
+
 object Migration_203_204 : Migration(203, 204) {
     override fun migrate(db: SupportSQLiteDatabase) {
         db.execSQL(
