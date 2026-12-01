@@ -47,12 +47,9 @@ data class EsdeGamelistEntry(
 )
 
 /**
- * Reads and edits ES-DE's `gamelists/<system>/gamelist.xml`. Only adds entries that are missing
- * and only removes the ones it is told to, leaving every other node and its formatting as found.
- *
- * ES-DE's file is not a single-rooted XML document: a system with a chosen alternative emulator
- * has an `<alternativeEmulator>` element beside `<gameList>`. The file is therefore parsed inside a
- * wrapper element that is stripped again on write, so those siblings survive untouched.
+ * Adds missing entries to, and removes named entries from, ES-DE's `gamelists/<system>/gamelist.xml`,
+ * leaving everything else byte for byte: siblings of `<gameList>` such as `<alternativeEmulator>`,
+ * the XML declaration and the file's line breaks. Writes are atomic (temp file and rename).
  */
 object EsdeGamelistFile {
     private const val ROOT = "gameList"
@@ -159,9 +156,6 @@ object EsdeGamelistFile {
             kind to normalize(childText(element, PATH))
         }.toSet()
 
-    /**
-     * The whitespace before `</gameList>`, so new entries go above the closing tag's line.
-     */
     private fun trailingWhitespace(root: Element): Node? =
         root.lastChild?.takeIf { it.nodeType == Node.TEXT_NODE && it.nodeValue.isBlank() }
 
@@ -173,9 +167,6 @@ object EsdeGamelistFile {
     private fun childText(parent: Element, tag: String): String? =
         childElements(parent).firstOrNull { it.tagName == tag }?.textContent
 
-    /**
-     * The `<gameList>` element, added at the end of the file when it has none yet.
-     */
     private fun gameList(document: Document): Element {
         val wrapper = document.documentElement
         childElements(wrapper).firstOrNull { it.tagName == ROOT }?.let { return it }
@@ -207,9 +198,6 @@ object EsdeGamelistFile {
         runCatching { setFeature("http://apache.org/xml/features/disallow-doctype-decl", true) }
     }
 
-    /**
-     * Writes through a sibling temp file and a rename, so ES-DE never reads a half-written list.
-     */
     private fun write(document: Document, file: File) {
         val dir = file.absoluteFile.parentFile
         if (!dir.isDirectory && !dir.mkdirs()) throw java.io.IOException("Cannot create ${dir.path}")
@@ -220,11 +208,7 @@ object EsdeGamelistFile {
             setOutputProperty(OutputKeys.OMIT_XML_DECLARATION, "yes")
         }
         val wrapped = StringWriter().also { transformer.transform(DOMSource(document), StreamResult(it)) }.toString()
-        // XML parsing turns every line break into \n and some serializers write the platform
-        // separator back, so line breaks are rebuilt in the file's own style: \r\n when it had
-        // them (a gamelist copied from a PC), else the \n ES-DE writes on Android.
         val body = wrapped.replace("\r\n", "\n").removePrefix("<$WRAPPER>").removeSuffix("</$WRAPPER>")
-        // A file keeps its own XML declaration, or none if it had none; a new file gets ES-DE's.
         val text = ((document.getUserData(DECLARATION_KEY) as? String) ?: DECLARATION) + body
         val crlf = document.getUserData(CRLF_KEY) == true
         staged.writeText(if (crlf) text.replace("\n", "\r\n") else text, Charsets.UTF_8)

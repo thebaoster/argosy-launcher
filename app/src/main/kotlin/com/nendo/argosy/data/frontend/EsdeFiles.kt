@@ -3,10 +3,6 @@ package com.nendo.argosy.data.frontend
 import java.io.File
 import java.io.IOException
 
-/**
- * File steps shared by the ES-DE writers: images are staged next to their target and moved in
- * whole, so ES-DE never shows a half-written file.
- */
 internal object EsdeFiles {
     private const val HEADER_BYTES = 12
 

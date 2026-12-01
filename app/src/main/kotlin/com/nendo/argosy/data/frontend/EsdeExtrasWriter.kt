@@ -99,10 +99,6 @@ class EsdeExtrasWriter @Inject constructor(
 
     suspend fun pruneUninstalled(): Int = esdeMediaDao.getUninstalledGameIds().count { removeForGame(it) }
 
-    /**
-     * A game Argosy put in its own folder directly under the system folder. ES-DE lists such a
-     * folder as a folder unless the gamelist links it to the game file inside.
-     */
     private fun folderGameFor(game: GameEntity, entry: EsdeEntry, gamePath: String): FolderGame? {
         if (game.source == GameSource.LOCAL_ONLY) return null
         val segments = gamePath.removePrefix("./").split('/')

@@ -98,10 +98,6 @@ object EsdeMediaLayout {
         return home.takeIf { mediaDir.name == MEDIA_FOLDER && File(it, GAMELISTS_FOLDER).isDirectory }
     }
 
-    /**
-     * The root and the path segments, from the system folder down, of the entry ES-DE lists for
-     * [launchPath]: the launch file itself, or the directory that ES-DE reads as one game.
-     */
     private fun entrySegments(systemRoot: File, launchPath: File): Pair<File, List<String>>? {
         val root = systemRoot.absoluteFile.normalize()
         val target = launchPath.absoluteFile.normalize()

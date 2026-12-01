@@ -130,9 +130,6 @@ class EsdeCoverWriter @Inject constructor(
         EsdeCoverResult.Unwritable(mediaDir.path)
     }
 
-    /**
-     * A failed screenshot or gamelist write is logged and leaves the cover result as it was.
-     */
     private suspend fun placeExtras(game: GameEntity, mediaDir: File, located: Located) {
         try {
             extrasWriter.place(game, mediaDir, located.systemRoot, located.launchPath)
