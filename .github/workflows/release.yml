@@ -60,4 +60,5 @@ jobs:
       - name: Publish the release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/*.apk --title "Argosy $GITHUB_REF_NAME" --notes "Fork release of rommapp/argosy-launcher: ES-DE covers, screenshots and gamelist entries; Switch base games pull their update and DLC from RomM."
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/*.apk --title "Argosy $GITHUB_REF_NAME" --notes "Fork release of rommapp/argosy-launcher: ES-DE covers, screenshots and gamelist entries; Switch base games pull their update and DLC from RomM."
