@@ -28,7 +28,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-read-only: false
 
       - name: Set up fork signing key
         env:
@@ -44,11 +44,14 @@ jobs:
             echo "keyPassword=$KEYSTORE_PASSWORD"
           } > keystore.properties
       - name: Build debug APK
-        run: ./gradlew assembleDebug -PallAbis
+        env:
+          ABI_FLAG: ${{ github.event_name == 'workflow_dispatch' && '' || '-PallAbis' }}
+        run: ./gradlew assembleDebug $ABI_FLAG
       - name: Check APK signer
         run: |
           apksigner=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
-          "$apksigner" verify --print-certs app/build/outputs/apk/debug/*arm64-v8a*.apk | grep -m1 "SHA-256"
+          apk=$(ls app/build/outputs/apk/debug/*arm64-v8a*.apk app/build/outputs/apk/debug/app-debug.apk 2>/dev/null | head -1)
+          "$apksigner" verify --print-certs "$apk" | grep -m1 "SHA-256"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
@@ -72,7 +75,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-read-only: false
 
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest -PallAbis
@@ -118,7 +121,7 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
-          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+          cache-read-only: false
 
       - name: Run Android Lint
         run: >-
