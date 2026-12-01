@@ -102,6 +102,10 @@ android {
         }
         debug {
             applicationIdSuffix = ".debug"
+            // Fork: CI signs debug builds with the fork key so each build updates the last one in place.
+            if (keystorePropertiesFile.exists()) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             isDebuggable = true
             isPseudoLocalesEnabled = true
             buildConfigField("String", "SOCIAL_API_URL", "\"https://api.argosy.dev/\"")
